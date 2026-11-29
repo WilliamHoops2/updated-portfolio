@@ -13,13 +13,13 @@ export interface GalleryItem {
   variant: ArtVariant;
   caption: string;
   /**
-   * Optional real screenshot, e.g. "/projects/artie/home.png"
-   * (put the file in the `public/projects/artie/` folder).
+   * Optional real screenshot, e.g. "/projects/charmz/home.png"
+   * (put the file in the `public/projects/charmz/` folder).
    * If omitted, or if the file is missing, the illustrated placeholder is shown.
    */
   src?: string;
   /**
-   * Optional short screen recording, e.g. "/projects/artie/demo.mp4". Plays muted on a loop
+   * Optional short screen recording, e.g. "/projects/charmz/demo.mp4". Plays muted on a loop
    * in the hover preview and the project view; `src` doubles as its poster image.
    */
   video?: string;
@@ -67,24 +67,23 @@ export const profile = {
   name: "William",
   handle: "williamsilvanoangga",
   display: "William Silvano Angga",
-  role: "Developer & designer",
+  role: "iOS engineer",
   greeting: "Scroll down and I'll show you around.",
   greetingReturn: "Oh hi, you're back. Want the tour again?",
   hint: "Move your cursor around, or click anywhere.",
   titleLines: ["Design &", "Engineering"],
   tagline: "Small apps, built with care.",
   intro:
-    "I'm a developer and designer who loves building apps that feel good to use, with a growing focus on SwiftUI and the whole Apple ecosystem.",
-  email: "hello@example.com",
+    "I'm an iOS engineer who loves building apps making something that people will enjoy using, with a focus on SwiftUI and the whole Apple ecosystem.",
+  email: "williamsilvano11@gmail.com",
   location: "Bali, ID",
   place: ["Bali", "Indonesia"],
   timezone: "Asia/Makassar",
   timezoneLabel: "GMT+8",
   year: 2026,
   socials: [
-    { label: "GitHub", href: "https://github.com/" },
-    { label: "LinkedIn", href: "https://linkedin.com/" },
-    { label: "X", href: "https://x.com/" },
+    { label: "GitHub", href: "https://github.com/WilliamHoops2" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/william-silvano-angga/" },
   ] satisfies Social[],
 };
 
@@ -115,7 +114,7 @@ export const statement = {
 
 /** Short paragraphs under the statement. Rewrite these in your own voice. */
 export const about = [
-  "I'm William, a developer and designer based in Bali. I started on the web with TypeScript and React, and now I'm all in on SwiftUI at the Apple Developer Academy, building apps that feel good to use.",
+  "I'm William, an iOS engineer and recent graduate of the Appple Developer Academy Bali Cohort 2026. I started on coding by learning different languages in university in Bina Nusantara Univeristy, and ended up using mostly TypeScript and React developing websites, and now I'm all in on SwiftUI, building apps that's useful and fun.",
   "Away from the keyboard you'll find me on a basketball court, over a chessboard, reading manga, or watching the markets move. Those habits shape how I design and build.",
 ];
 
@@ -151,7 +150,7 @@ export const path = [
     image: `${BASE}path/academy.jpg`,
     alt: "William at the Apple Developer Academy in Bali",
     text: "Now I am back to building full time in Bali, learning SwiftUI alongside a team of designers and developers. I bring the business side with me.",
-    points: ["SwiftUI, RealityKit, Core ML and WidgetKit", "Shipped Artie, ChessUp and fisch", "Working in a team on real product briefs"],
+    points: ["SwiftUI, RealityKit, Core ML and WidgetKit", "Shipped Charmz, ChessUp and fisch", "Working in a team on real product briefs"],
   },
 ];
 
@@ -160,7 +159,7 @@ export const toolkit = [
   { label: "Apple", items: ["SwiftUI", "SwiftData", "WidgetKit", "ActivityKit", "RealityKit", "Core ML", "Vision"] },
   { label: "Web", items: ["TypeScript", "React", "Vite"] },
   { label: "Games", items: ["Godot 4", "GDScript"] },
-  { label: "Other", items: ["Lottie", "Quant research"] },
+  { label: "Other", items: ["Lottie"] },
 ];
 
 /** What you can be hired for. Rewrite in your own words. */
@@ -221,13 +220,37 @@ export const tour = {
 // The overviews and highlights are placeholders: rewrite them in your own words.
 export const projects: Project[] = [
   {
-    id: "artie",
-    title: "Artie",
+    id: "terraloka",
+    title: "Terraloka",
+    category: "iOS App · Aura farm",
+    year: "2026",
+    blurb: "Turn an iPhone and a microscope into a soil test that takes minutes, not weeks.",
+    overview:
+      "A field helper mounts the phone on a microscope, follows a guided scan of a soil sample, and the app counts the microbes that indicate soil health. The farmer gets a result and what to do next during the same visit.",
+    role: "Design & development",
+    platform: "iOS",
+    highlights: [
+      "A guided scan that follows the slide column by column and says which knob to turn.",
+      "Live counts of organisms, with a run map of where each one was found.",
+      "A plain-language soil result with recommended actions, built for rice paddy soil.",
+    ],
+    gallery: [
+      { variant: "scan", caption: "Guided scan", src: `${BASE}projects/terraloka/scan.jpg` },
+      { variant: "list", caption: "Microbes found", src: `${BASE}projects/terraloka/microbes.jpg` },
+      { variant: "chart", caption: "Soil result", src: `${BASE}projects/terraloka/result.jpg` },
+    ],
+    tags: ["SwiftUI", "Vision", "AVFoundation"],
+    colors: [INK, ORCHID],
+    featured: true,
+  },
+  {
+    id: "charmz",
+    title: "Charmz",
     category: "iOS App",
     year: "2026",
     blurb: "A charm-collecting app with 3D keychains, physics-based collages and nearby trading.",
     overview:
-      "Artie turns collecting into play. Charms hang from a 3D keychain you can swing around, snap into collages, and trade with people who are close by.",
+      "Charmz turns collecting into play. Charms hang from a 3D keychain you can swing around, snap into collages, and trade with people who are close by.",
     role: "Design & development",
     platform: "iOS",
     highlights: [
@@ -236,9 +259,9 @@ export const projects: Project[] = [
       "Nearby trading between two devices, no accounts needed.",
     ],
     gallery: [
-      { variant: "splash", caption: "Home", src: `${BASE}projects/artie/home.jpg` },
-      { variant: "cards", caption: "Scraps", src: `${BASE}projects/artie/scraps.jpg` },
-      { variant: "list", caption: "Trading", src: `${BASE}projects/artie/trade.jpg` },
+      { variant: "splash", caption: "Home", src: `${BASE}projects/charmz/home.jpg` },
+      { variant: "cards", caption: "Scraps", src: `${BASE}projects/charmz/scraps.jpg` },
+      { variant: "list", caption: "Trading", src: `${BASE}projects/charmz/trade.jpg` },
     ],
     tags: ["SwiftUI", "RealityKit", "Lottie"],
     colors: [INK, ORCHID],
@@ -316,28 +339,6 @@ export const projects: Project[] = [
     colors: [INK_LIFT, ORCHID],
   },
   {
-    id: "friend-tracker",
-    title: "FriendTracker",
-    category: "iOS App",
-    year: "2025",
-    blurb: "Keep track of the people you care about and when you last caught up.",
-    overview:
-      "A gentle nudge to stay in touch. Keep notes on the people who matter and see at a glance who you haven't spoken to in a while.",
-    role: "Design & development",
-    platform: "iOS",
-    highlights: [
-      "Simple reminders for staying in touch.",
-      "Quick notes for each friend.",
-      "Private by default, stored on your device.",
-    ],
-    gallery: [
-      { variant: "list", caption: "Friends", src: `${BASE}projects/friend-tracker/friends.jpg` },
-      { variant: "cards", caption: "New friend", src: `${BASE}projects/friend-tracker/new.jpg` },
-    ],
-    tags: ["SwiftUI", "Core Data"],
-    colors: [INK, ORCHID],
-  },
-  {
     id: "gnome-runner",
     kind: "game",
     title: "Gnome Runner",
@@ -382,27 +383,5 @@ export const projects: Project[] = [
     ],
     tags: ["Godot 4"],
     colors: [INK_LIFT, ORCHID],
-  },
-  {
-    id: "worldquant-brain",
-    kind: "research",
-    title: "Alpha research",
-    category: "Research · Quant",
-    year: "2026",
-    blurb: "Equity alphas on WorldQuant Brain.",
-    overview:
-      "Researching and refining equity alphas on WorldQuant Brain, from implied volatility skew to fundamentals and sentiment.",
-    role: "Research",
-    platform: "WorldQuant Brain",
-    highlights: [
-      "Signals built around implied volatility skew, debt, earnings yield and price reversion.",
-      "Tuned against Sharpe, fitness, drawdown, turnover and self-correlation.",
-    ],
-    gallery: [
-      { variant: "chart", caption: "Performance" },
-      { variant: "list", caption: "Alphas" },
-    ],
-    tags: ["WorldQuant Brain", "Quant"],
-    colors: [INK, ORCHID],
   },
 ];

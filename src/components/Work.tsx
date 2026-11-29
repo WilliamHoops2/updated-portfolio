@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { useSectionProgress } from "../hooks/useSectionProgress";
-import { orderedProjects } from "../data/order";
-import { kindOf } from "../data/order";
+import { GROUPS, kindOf, orderedProjects as all } from "../data/order";
 import { Eyebrow } from "./Eyebrow";
 import { ArcList } from "./fx/ArcList";
 import { Media } from "./Media";
@@ -9,14 +8,22 @@ import { ASPECT } from "./mediaShape";
 import { Screen } from "./ScreenArt";
 import { projectVars } from "./projectStyle";
 
-const items = orderedProjects.map((p) => ({ id: p.id, label: p.title, meta: p.category }));
 const VH_PER_ITEM = 55;
 
 /** Scroll turns an arc of project titles; the one at the front is shown on the right. */
 export function Work({ onOpen }: { onOpen: (id: string) => void }) {
   const section = useRef<HTMLElement | null>(null);
   const [pos, setPos] = useState(0);
-  const last = orderedProjects.length - 1;
+  const [group, setGroup] = useState(GROUPS[0].kind);
+  const orderedProjects = all.filter((p) => kindOf(p) === group);
+  const items = orderedProjects.map((p) => ({ id: p.id, label: p.title, meta: p.category }));
+  const last = Math.max(orderedProjects.length - 1, 1);
+
+  const switchGroup = (kind: typeof group) => {
+    setGroup(kind);
+    setPos(0);
+    if (section.current) window.scrollTo({ top: section.current.offsetTop });
+  };
 
   useSectionProgress(section, useCallback((p: number) => setPos(p * last), [last]));
 
@@ -27,7 +34,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
     window.scrollTo({ top: el.offsetTop + (i / last) * total, behavior: "smooth" });
   };
 
-  const project = orderedProjects[Math.round(pos)];
+  const project = orderedProjects[Math.min(Math.round(pos), orderedProjects.length - 1)];
   const kind = kindOf(project);
 
   return (
@@ -35,6 +42,22 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden px-6 pt-20 md:pr-12 md:pl-12 dock:pl-28">
         <div className="mx-auto w-full max-w-7xl">
           <Eyebrow>03 / Work</Eyebrow>
+          <div className="mb-4 flex gap-2" role="tablist" aria-label="Project category">
+            {GROUPS.map((g) => (
+              <button
+                key={g.kind}
+                type="button"
+                role="tab"
+                aria-selected={g.kind === group}
+                onClick={() => switchGroup(g.kind)}
+                className={`rounded-full px-4 py-2 font-mono text-xs tracking-wider uppercase ring-1 transition ${
+                  g.kind === group ? "bg-signal text-ink ring-signal" : "text-cream/70 ring-cream/20 hover:text-cream"
+                }`}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
           <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-16">
             <div className="h-[42vh] overflow-hidden lg:h-[72vh]">
               <ArcList items={items} pos={pos} onPick={pick} />

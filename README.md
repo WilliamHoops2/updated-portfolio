@@ -69,12 +69,12 @@ Interest card copy lives in `src/components/Interests.tsx`. The chess puzzle pos
 
 Until you add screenshots, each project shows illustrated placeholder screens drawn from its colours.
 
-1. Put your images in `public/projects/<project-id>/`, for example `public/projects/artie/home.png`.
+1. Put your images in `public/projects/<project-id>/`, for example `public/projects/charmz/home.png`.
 2. In `src/data/content.ts`, add `src` to a gallery item:
 
    ```ts
    gallery: [
-     { variant: "splash", caption: "Home", src: "/projects/artie/home.png" },
+     { variant: "splash", caption: "Home", src: "/projects/charmz/home.png" },
    ],
    ```
 
