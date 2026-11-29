@@ -1,23 +1,23 @@
 import { useEffect, useState, type PointerEvent, type FocusEvent } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Briefcase01Icon, Award01Icon, GameController01Icon, Mail01Icon, UserIcon } from "@hugeicons/core-free-icons";
+import { Briefcase01Icon, Award01Icon, GameController01Icon, Home01Icon, Mail01Icon, UserIcon } from "@hugeicons/core-free-icons";
 import { profile } from "../data/content";
 import GlassIcons from "./rb/GlassIcons";
 
 const LINKS = [
+  ["Home", "#top", Home01Icon],
   ["About", "#about", UserIcon],
   ["Experience", "#path", Award01Icon],
   ["Work", "#work", Briefcase01Icon],
-  ["Play", "#interests", GameController01Icon],
+  ["Hobbies", "#interests", GameController01Icon],
+  ["Contact", "#contact", Mail01Icon],
 ] as const;
 
 const CREAM = "#e9dcc0";
 const SIGNAL = "#b9f27c";
-const MAIL = "Say hi";
 
 /** Glass dock nav: a logo bubble plus glass icon tiles, vertical on desktop and a row along the bottom on phones. */
 export function Header({ inert }: { inert?: boolean }) {
-  const [copied, setCopied] = useState(false);
   const [active, setActive] = useState("");
   const [tip, setTip] = useState({ label: "", x: 0, y: 0, show: false });
   const [wide, setWide] = useState(() => window.matchMedia("(min-width: 768px) and (min-height: 520px)").matches);
@@ -40,16 +40,6 @@ export function Header({ inert }: { inert?: boolean }) {
     return () => io.disconnect();
   }, []);
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${profile.email}`;
-    }
-  };
-
   // Glass bubble over the hovered tile: found by event delegation, since GlassIcons owns the tiles.
   const point = (e: PointerEvent | FocusEvent) => {
     if ("pointerType" in e && e.pointerType === "touch") return;
@@ -60,14 +50,11 @@ export function Header({ inert }: { inert?: boolean }) {
   };
   const leave = () => setTip((t) => ({ ...t, show: false }));
 
-  const items = [
-    ...LINKS.map(([label, href, icon]) => ({
-      label,
-      href,
-      icon: <HugeiconsIcon icon={icon} color={active === href ? SIGNAL : CREAM} />,
-    })),
-    { icon: <HugeiconsIcon icon={Mail01Icon} color={copied ? SIGNAL : CREAM} />, label: MAIL, onClick: copy },
-  ];
+  const items = LINKS.map(([label, href, icon]) => ({
+    label,
+    href,
+    icon: <HugeiconsIcon icon={icon} color={active === href ? SIGNAL : CREAM} />,
+  }));
 
   return (
     <header inert={inert} className="pointer-events-none fixed inset-0 z-50">
@@ -114,7 +101,7 @@ export function Header({ inert }: { inert?: boolean }) {
         style={{ left: tip.x, top: tip.y, translate: wide ? "0 -50%" : "-50% -100%" }}
         className={`absolute rounded-full bg-cream/10 px-3.5 py-1.5 font-mono text-[11px] tracking-wider whitespace-nowrap text-cream uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_-8px_rgba(0,0,0,0.6)] ring-1 ring-cream/15 backdrop-blur-2xl backdrop-saturate-[1.8] transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${wide ? "origin-left" : "origin-bottom"} ${tip.show ? "scale-100 opacity-100" : "scale-75 opacity-0"}`}
       >
-        {tip.label === MAIL && copied ? "Copied ✓" : tip.label}
+        {tip.label}
       </span>
     </header>
   );

@@ -104,25 +104,23 @@ export const ticker = [
 ];
 
 /** The word that rolls after "I make" in the hero. */
-export const heroWords = ["apps", "games", "widgets", "trading signals"];
+export const heroWords = ["apps", "games", "widgets"];
 
 export const statement = {
-  before: "Small apps.",
-  highlight: "Big on details.",
-  after: "Sketched, built, shipped.",
+  before: "A builder, but will forever be",
+  highlight: "A Learner.",
 };
 
 /** Short paragraphs under the statement. Rewrite these in your own voice. */
 export const about = [
-  "I'm William, an iOS engineer and recent graduate of the Appple Developer Academy Bali Cohort 2026. I started on coding by learning different languages in university in Bina Nusantara Univeristy, and ended up using mostly TypeScript and React developing websites, and now I'm all in on SwiftUI, building apps that's useful and fun.",
-  "Away from the keyboard you'll find me on a basketball court, over a chessboard, reading manga, or watching the markets move. Those habits shape how I design and build.",
+  "I'm William, an iOS engineer and recent graduate of the Appple Developer Academy Bali Cohort 2026. I got started on coding by learning different languages in university in Bina Nusantara Univeristy, and ended up using mostly TypeScript and React developing websites, and now I'm all in on SwiftUI, building apps on iOS that's useful and fun.",
 ];
 
 /** The about section's timeline. Drafted from your projects: fix the wording and dates to match your real path. */
 export const path = [
   {
     when: "2021 – 2022",
-    title: "Coding tutor",
+    title: "Coding  - KodeKiddo",
     image: `${BASE}path/tutor.jpg`,
     alt: "William teaching a coding class",
     text: "My first job in tech was an internship teaching others to code. Explaining the same idea five different ways taught me to really understand it.",
@@ -130,7 +128,7 @@ export const path = [
   },
   {
     when: "Late 2023",
-    title: "Graduated",
+    title: "Graduated From Bina Nusantara University",
     image: `${BASE}path/graduation.jpg`,
     alt: "William at graduation",
     text: "I finished university and left with a degree and a habit of building things on the side. That is where my taste for simple, clean interfaces started.",
@@ -138,7 +136,7 @@ export const path = [
   },
   {
     when: "2024 – 2025",
-    title: "My own business",
+    title: "Renewable Energy (Wood Pellets) - My own business",
     image: `${BASE}path/business.jpg`,
     alt: "Wood pellets at a renewable energy supplier",
     text: "I ran my own company in renewable energy, mostly wood pellets. It was a crash course in how real businesses work, far from a code editor.",
@@ -146,7 +144,7 @@ export const path = [
   },
   {
     when: "2026",
-    title: "Apple Developer Academy",
+    title: "iOS Engineer - Apple Developer Academy",
     image: `${BASE}path/academy.jpg`,
     alt: "William at the Apple Developer Academy in Bali",
     text: "Now I am back to building full time in Bali, learning SwiftUI alongside a team of designers and developers. I bring the business side with me.",

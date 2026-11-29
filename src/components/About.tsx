@@ -8,7 +8,9 @@ import HoloCard from "./rb/HoloCard";
 export function About() {
   const xl = useMedia("(min-width: 1280px)");
   return (
-    <div id="about">
+    <div className="relative">
+      {/* Nav target: lands once the tiles have cleared (tile reveal is 260vh tall, done by ~144vh) */}
+      <span id="about" aria-hidden className="pointer-events-none absolute top-[144vh] bottom-0 left-0 w-px" />
       <TileReveal
         cover={
           <p className="font-display text-[clamp(3rem,10vw,9rem)] leading-none font-extrabold tracking-tight text-cream">
