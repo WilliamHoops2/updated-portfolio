@@ -7,7 +7,6 @@ import { Hero } from "./components/Hero";
 import { Interests } from "./components/Interests";
 import { Path } from "./components/Path";
 import { Reel } from "./components/Reel";
-import { Services } from "./components/Services";
 import { Toolkit } from "./components/Toolkit";
 import { Work } from "./components/Work";
 import { orderedProjects } from "./data/order";
@@ -33,7 +32,6 @@ export default function App() {
           <Toolkit />
           <Work onOpen={openCase} />
           <Reel onOpen={openCase} />
-          <Services />
         </div>
         <Interests />
         <div className="contents">

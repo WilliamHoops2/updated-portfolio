@@ -668,88 +668,6 @@
   font-weight: 500;
 }
 
-/* ── Services: three things you can hire me for, then how I work ── */
-.services {
-  padding-block: clamp(64px, 8vw, 112px);
-}
-
-.services__heading {
-  margin-bottom: clamp(28px, 4vw, 56px);
-  font-family: var(--font-serif);
-  font-size: clamp(48px, 10vw, 170px);
-  font-weight: 500;
-  line-height: 0.9;
-  letter-spacing: -0.02em;
-}
-
-.service {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 0.8fr);
-  align-items: baseline;
-  gap: 16px 24px;
-  padding-block: clamp(18px, 2.2vw, 30px);
-  border-top: 1px solid var(--line);
-}
-
-.service:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.service__title {
-  font-family: var(--font-serif);
-  font-size: clamp(30px, 3.6vw, 56px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-}
-
-.service__text {
-  max-width: 46ch;
-}
-
-.service__tags {
-  text-align: right;
-}
-
-.services__sub {
-  margin-top: clamp(48px, 7vw, 96px);
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-  font-weight: 400;
-}
-
-.how {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.how__step {
-  display: grid;
-  gap: 10px;
-  padding: 24px 24px 24px 0;
-}
-
-.how__step + .how__step {
-  padding-left: 24px;
-  border-left: 1px solid var(--line);
-}
-
-.how__step strong {
-  font-family: var(--font-serif);
-  font-size: clamp(32px, 4vw, 60px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
-.how__step p {
-  max-width: 34ch;
-}
-
-.services__cta {
-  margin-top: clamp(24px, 4vw, 48px);
-}
-
 @media (max-width: 900px) {
   .about__grid,
   .about__lower {
@@ -760,30 +678,6 @@
     position: relative;
     top: 0;
     max-width: 420px;
-  }
-
-  .service {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-  }
-
-  .service__num {
-    display: none;
-  }
-
-  .service__tags {
-    text-align: left;
-  }
-
-  .how {
-    grid-template-columns: 1fr;
-  }
-
-  .how__step,
-  .how__step + .how__step {
-    padding: 20px 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
   }
 }
 
@@ -803,28 +697,6 @@
   z-index: -1;
   opacity: 0.6;
   mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
-}
-
-.service {
-  display: block;
-  padding-block: 0;
-}
-
-.service__card.spotlight-card {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 0.8fr);
-  align-items: baseline;
-  gap: 16px 24px;
-  padding: clamp(18px, 2.2vw, 30px) 12px;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-@media (max-width: 760px) {
-  .service__card.spotlight-card {
-    grid-template-columns: 1fr;
-  }
 }
 
 .contact {

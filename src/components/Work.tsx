@@ -41,7 +41,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
     <section ref={section} id="work" style={{ height: `${orderedProjects.length * VH_PER_ITEM + 100}vh` }} className="relative">
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden px-6 pt-20 md:pr-12 md:pl-12 dock:pl-28">
         <div className="mx-auto w-full max-w-7xl">
-          <Eyebrow>03 / Work</Eyebrow>
+          <Eyebrow>03 / Projects</Eyebrow>
           <div className="mb-4 flex gap-2" role="tablist" aria-label="Project category">
             {GROUPS.map((g) => (
               <button

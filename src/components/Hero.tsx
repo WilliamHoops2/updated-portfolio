@@ -51,7 +51,7 @@ export function Hero() {
         <p className="max-w-xl text-lg leading-relaxed text-cream/80 lg:text-[clamp(1.2rem,1.9vw,1.8rem)]">{profile.intro}</p>
         <div className="relative z-20 mt-6 flex flex-wrap items-center gap-3">
           <StarBorder as="a" href="#work" theme="dark" color="#b9f27c" radius={999} className="font-mono text-sm tracking-wider uppercase">
-            See the work
+            See the projects
           </StarBorder>
           <a href="#contact" className="rounded-full border border-cream/25 px-6 py-3.5 font-mono text-sm tracking-wider text-cream uppercase transition hover:border-signal hover:text-signal">
             Get in touch

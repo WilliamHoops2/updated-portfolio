@@ -37,6 +37,9 @@ export interface Project {
   /** Longer description shown when the project is opened. */
   overview: string;
   role: string;
+  /** "My role" and "What I learned" text in the opened project. A blank line starts a new paragraph. */
+  myRole?: string;
+  learned?: string;
   platform: string;
   highlights: string[];
   gallery: GalleryItem[];
@@ -160,25 +163,11 @@ export const toolkit = [
   { label: "Other", items: ["Lottie"] },
 ];
 
-/** What you can be hired for. Rewrite in your own words. */
-export const services = [
-  { title: "iOS apps", text: "SwiftUI apps from first sketch to something people can install, with widgets, Live Activities and motion done properly.", tags: ["SwiftUI", "WidgetKit", "Core ML"] },
-  { title: "Interface & motion", text: "Screens and interactions with a point of view: layout, type, animation and the small details that make an app feel good.", tags: ["Design", "Prototyping", "Lottie"] },
-  { title: "Games & experiments", text: "Playable prototypes and odd little ideas, in Godot or on the web, when a project needs something with a pulse.", tags: ["Godot 4", "Three.js", "React"] },
-];
-
 /** Small labelled facts shown under the about copy. */
 export const facts = [
   { label: "Now", value: "SwiftUI at the Apple Developer Academy, Bali" },
   { label: "Off the clock", value: "Hoops, chess, manga, markets" },
   { label: "Method", value: "Sketch, build, ship" },
-];
-
-/** Each step also gets a chess phase, shown next to its number. */
-export const steps = [
-  { n: "01", aside: "Opening", title: "Sketch", text: "Start with the problem. Rough ideas, quick prototypes, lots of questions." },
-  { n: "02", aside: "Middlegame", title: "Build", text: "Turn the best idea into working software, with motion and detail." },
-  { n: "03", aside: "Endgame", title: "Ship", text: "Polish, test on real devices, and put it in people's hands." },
 ];
 
 /** Dated cards, in the style of a "latest news" row. Edit freely. */
@@ -203,7 +192,6 @@ export const tour = {
   hoop: "Hold to charge, release in the green zone.",
   market: "Real data: the IDX Composite and Bitcoin. Not financial advice!",
   manga: "Slam Dunk and Vagabond. Great taste, if I say so myself.",
-  process: "Here's how I usually work.",
   work: "Everything else is in this list. Click a row to open it.",
   updates: "A few recent bits.",
   contact: "Write me anytime. Click and it's copied.",
@@ -215,17 +203,21 @@ export const tour = {
 };
 
 // Drafted from the apps in your "Apple Projects" folder.
-// The overviews and highlights are placeholders: rewrite them in your own words.
+// The highlights (and the game overviews) are placeholders: rewrite them in your own words.
 export const projects: Project[] = [
   {
     id: "terraloka",
     title: "Terraloka",
     category: "iOS App · Group Project",
     year: "2026",
-    blurb: "Turn an iPhone and a microscope into a soil test that takes minutes, not weeks.",
+    blurb: "An app that helps farmers and field workers check soil health by analyzing the microorganisms inside a soil sample, turning a process that takes weeks into minutes.",
     overview:
-      "A field helper mounts the phone on a microscope, follows a guided scan of a soil sample, and the app counts the microbes that indicate soil health. The farmer gets a result and what to do next during the same visit.",
-    role: "Design & development",
+      "Terraloka helps farmers and field helpers. A field helper mounts the phone on a microscope, follows a guided scan of a soil sample, and the app counts the microbes that indicate soil health. The farmer gets a result and what to do next during the same visit. Data is also logged and kept for each farmer on each of their plots.",
+    role: "Hardware & development",
+    myRole:
+      "I developed the app software, mostly the front end and the MapKit implementation that plots the farmer's land, and I also helped develop the hardware and IoT used for the microscope.",
+    learned:
+      "Connecting two users in one app isn't an easy feat: things need to be synchronized to work together between the two sides. This project was also the first time I tried designing an IoT stage and 3D printing it. We ended up using it to move the sample slide automatically to help with the soil analysis under the microscope.",
     platform: "iOS",
     highlights: [
       "A guided scan that follows the slide column by column and says which knob to turn.",
@@ -236,7 +228,7 @@ export const projects: Project[] = [
       { variant: "scan", caption: "Plots map", src: `${BASE}projects/terraloka/scan.jpg` },
       { variant: "chart", caption: "Recommendations", src: `${BASE}projects/terraloka/result.jpg` },
     ],
-    tags: ["SwiftUI", "Vision", "AVFoundation"],
+    tags: ["SwiftUI", "Vision", "AVFoundation", "Core ML", "Foundation Models", "MapKit"],
     colors: [INK, ORCHID],
     featured: true,
   },
@@ -245,10 +237,14 @@ export const projects: Project[] = [
     title: "JinRi",
     category: "iOS & macOS App · Solo Project",
     year: "2026",
-    blurb: "A Chinese wall calendar you tear a page off each day, and write on with a brush.",
+    blurb: "A traditional Chinese tear-off calendar made digital, which you can write on and tear off every day on your phone through widgets.",
     overview:
-      "JinRi brings the paper almanac to your devices. Each day is a page that stays on top until you tear it off, showing the lunar date, zodiac and the day's do's and don'ts. You can write on the page with a brush, and your drawings follow you across your devices.",
+      "JinRi is a solo project inspired by the calendars I used to see in my grandparents' home as a kid. Wanting to relive that experience, I made an app that brings that calendar to your iPhone and MacBook. You tear off each day and mark events by drawing on the calendar as you would on the real one, and it all shows on the widgets as well.",
     role: "Design & development",
+    myRole:
+      "It's an app that I developed solo with the help of AI.",
+    learned:
+      "The biggest thing I learned was how to sync the calendar's progress between iPhone and Mac, both with and without CloudKit. With CloudKit it's easy: with the same Apple account and available iCloud storage, the data and drawings sync automatically.\n\nProblems arise when the user's iCloud storage is full and progress can't sync. To tackle this I added nearby-device sync: once an iPhone and Mac are paired, they exchange data over Bluetooth and the local network and update automatically, so progress and markings stay in sync.",
     platform: "iOS, macOS",
     highlights: [
       "A tear-off page with page-curl and haptic feedback, mirrored in a home-screen widget.",
@@ -270,10 +266,14 @@ export const projects: Project[] = [
     title: "Charmz",
     category: "iOS App · Group Project",
     year: "2026",
-    blurb: "A charm-collecting app with 3D keychains, physics-based collages and nearby trading.",
+    blurb: "A charm-collecting app: make charms from pictures and collage them into a Charmz keychain that you can trade and hang on your bag with 3D physics.",
     overview:
-      "Charmz turns collecting into play. Charms hang from a 3D keychain you can swing around, snap into collages, and trade with people who are close by.",
-    role: "Design & development",
+      "We made Charmz for the community challenge project, where we collaborated with and were inspired by Black Hand Gang Bali and how they make art with cyanotype, collaging individual pieces into one work. We want people to connect more with what's around them: with Charmz you take pictures, get the object cropped out, and later combine those objects into a charm that hangs as a keychain on your bag. Each charm can also carry lore or notes for its story.",
+    role: "Development",
+    myRole:
+      "My role was fully on the tech side. I developed the 3D bag, turned the charms 3D and made them hang on it, and handled the collaging process as well as the haptics and physics on the bag, scraps and pile pages.",
+    learned:
+      "The biggest lesson was implementing 3D assets in an iOS app, using RealityKit so the bag turns and can be viewed correctly, and turning 2D pictures into 3D charms when placed on the bag. It was also really fun learning to implement physics and haptics. The collaging process was fun and tough too, because pictures would sometimes overload the memory and cause images and objects to disappear.",
     platform: "iOS",
     highlights: [
       "A 3D keychain with physics-driven swinging and haptic feedback.",
@@ -295,10 +295,14 @@ export const projects: Project[] = [
     title: "ChessUp",
     category: "iOS App · Solo Project",
     year: "2026",
-    blurb: "Point your camera at a real chessboard and play against an engine, with spoken moves.",
+    blurb: "Play against bots on a real chessboard by pointing your iPhone camera at it while you play on your own.",
     overview:
-      "Set up a real board, point the camera, and ChessUp reads the position, suggests moves and announces them out loud, so you can keep your eyes on the pieces.",
+      "ChessUp is a solo project from the Apple Developer Academy, made to learn how to use and implement machine learning models in an iOS app. You set up a chessboard and play by yourself while ChessUp watches the board through the camera, sees the pieces and the moves you make, and speaks the opponent's move aloud, so you can play against chess engines on a real board.",
     role: "Design & development",
+    myRole:
+      "ChessUp is a solo project, so I designed and developed the app on my own.",
+    learned:
+      "I learned a lot, from app design to implementing machine learning models in an iOS app. The biggest takeaway was learning how to develop and use machine learning, starting with CNNs and YOLO and using open source models to try to detect the chessboard, the pieces and the moves made during a game. The app is still far from finished, and I will keep developing it to dive deeper into AI and ML.",
     platform: "iOS",
     highlights: [
       "On-device piece detection using Core ML and Vision.",
@@ -320,10 +324,14 @@ export const projects: Project[] = [
     title: "fisch",
     category: "iOS App · Group Project",
     year: "2026",
-    blurb: "A pixel-art focus timer where a pet grows while you stay off your phone.",
+    blurb: "A pomodoro timer app made fun by pets that grow as you focus and learn.",
     overview:
-      "Stay focused and your pixel-art pet grows. The timer lives on your lock screen and home screen, so progress is always one glance away.",
+      "fisch is an Apple Developer Academy group project focused on widgets. It helps productivity with a pomodoro timer, with the option of blocking apps while the timer is running. Its unique selling point is the pets, which gain EXP as you finish sessions and in time grow and evolve into new forms. They also live on your phone in widgets and Live Activities.",
     role: "Design & development",
+    myRole:
+      "I focused mostly on design: I designed the app layout and drew the assets, such as the pets, buttons and icons. I also did part of the tech side, mostly implementing the widgets and Live Activity.",
+    learned:
+      "I learned a lot about design from teammates with design backgrounds, from app layouts to making assets and choosing an app's colors. This was also the first time I implemented widgets on iOS.",
     platform: "iOS",
     highlights: [
       "A Live Activity timer on the lock screen and Dynamic Island.",
@@ -345,10 +353,14 @@ export const projects: Project[] = [
     title: "TantrumNoYa",
     category: "iOS App · Group Project",
     year: "2026",
-    blurb: "A calm-down companion that guides caregivers through steps when a child is overwhelmed.",
+    blurb: "A teaching companion app for teachers of special needs students.",
     overview:
-      "When a child is overwhelmed, thinking clearly is hard. TantrumNoYa walks a caregiver through simple, ordered steps, designed to be used quickly and one-handed.",
-    role: "Design & development",
+      "TantrumNoYa is an Apple Developer Academy group project that helps teachers calm overwhelmed students with special needs. It gives personalized recommendations and steps for each child, adjusted to their particular needs and wants. Its unique selling point is that it's hands-free: the teacher listens to the recommendations through AirPods and moves to the next step by simply nodding.",
+    role: "Development",
+    myRole:
+      "I implemented the AirPods and hands-free feature that lets the teacher control the app by moving their head, and I also helped build and adjust the recommendation system.",
+    learned:
+      "This project taught me a lot about how the Apple ecosystem works together and opened my eyes to the possibilities: how AirPods can interact with iOS devices, and how those devices can be used without touching them directly. It also taught me how to give proper recommendations using a point system to work out what's best for each child.",
     platform: "iOS",
     highlights: [
       "Step-by-step guidance built for stressful moments.",

@@ -18,7 +18,7 @@ export function Contact() {
       <GlassKeys className="[mask-image:radial-gradient(ellipse_at_center,transparent_18%,#000_75%)]" />
       <div className="relative mx-auto w-full max-w-5xl text-center">
         <div className="flex justify-center">
-          <Eyebrow>07 / Contact</Eyebrow>
+          <Eyebrow>06 / Contact</Eyebrow>
         </div>
         <h2 className="font-display text-[clamp(3rem,11vw,9.5rem)] leading-[0.9] font-extrabold tracking-tight text-cream">
           Got a project?

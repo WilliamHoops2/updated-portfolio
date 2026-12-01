@@ -8,7 +8,7 @@ const LINKS = [
   ["Home", "#top", Home01Icon],
   ["About", "#about", UserIcon],
   ["Experience", "#path", Award01Icon],
-  ["Work", "#work", Briefcase01Icon],
+  ["Projects", "#work", Briefcase01Icon],
   ["Hobbies", "#interests", GameController01Icon],
   ["Contact", "#contact", Mail01Icon],
 ] as const;

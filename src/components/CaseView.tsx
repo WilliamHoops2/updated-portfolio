@@ -188,10 +188,29 @@ export function CaseView({ project, onClose, onGo }: CaseViewProps) {
             </SpotlightCard>
           </div>
 
+          {(project.myRole || project.learned) && (
+            <div className={`${RISE} mt-14 grid gap-10 md:mt-20 md:grid-cols-2 md:gap-16`} style={rise(2)}>
+              {[
+                ["My role", project.myRole],
+                ["What I learned", project.learned],
+              ].map(
+                ([label, text]) =>
+                  text && (
+                    <section key={label} aria-label={label}>
+                      <Eyebrow>{label!}</Eyebrow>
+                      <p className="max-w-[60ch] text-base leading-relaxed whitespace-pre-line text-cream/85 md:text-lg">
+                        {text}
+                      </p>
+                    </section>
+                  ),
+              )}
+            </div>
+          )}
+
           <section
             aria-label="Screens"
             className={`${RISE} mt-14 md:mt-20`}
-            style={rise(2)}
+            style={rise(3)}
           >
             <div
               className={`rounded-[24px] border border-cream/10 bg-[radial-gradient(ellipse_at_50%_100%,rgba(78,104,81,0.45),transparent_70%)] p-4 sm:p-8 md:p-12 [&_.media--empty>span]:hidden ${
@@ -225,7 +244,7 @@ export function CaseView({ project, onClose, onGo }: CaseViewProps) {
           <section
             className={`${RISE} mt-14 md:mt-20`}
             aria-label="Highlights"
-            style={rise(3)}
+            style={rise(4)}
           >
             <Eyebrow>Highlights</Eyebrow>
             <ol className="grid gap-px overflow-hidden rounded-2xl border border-cream/15 bg-cream/15 md:auto-cols-fr md:grid-flow-col">
