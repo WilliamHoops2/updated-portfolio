@@ -23,7 +23,7 @@ export function About() {
             <div className="lg:col-span-7">
               <Eyebrow>01 / About</Eyebrow>
               <h2 className="font-display text-[clamp(2.6rem,6.4vw,6.4rem)] leading-[0.95] font-extrabold tracking-tight text-cream">
-                {statement.before} <span className="text-signal">{statement.highlight}</span> {statement.after}
+                {statement.before} <span className="text-signal">{statement.highlight}</span>
               </h2>
               <div className="mt-8 max-w-2xl space-y-5 text-base leading-relaxed text-cream/85 md:text-lg xl:text-xl">
                 {about.map((p) => (
