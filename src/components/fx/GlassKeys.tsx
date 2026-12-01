@@ -50,17 +50,17 @@ export function GlassKeys({ className }: { className?: string }) {
           ctx.fill();
 
           const grad = ctx.createLinearGradient(0, fy, 0, fy + face);
-          grad.addColorStop(0, `rgba(233,220,192,${0.13 + d * 0.1})`);
-          grad.addColorStop(1, `rgba(233,220,192,${0.03 + d * 0.06})`);
+          grad.addColorStop(0, `rgba(239,231,218,${0.13 + d * 0.1})`);
+          grad.addColorStop(1, `rgba(239,231,218,${0.03 + d * 0.06})`);
           ctx.fillStyle = grad;
-          ctx.strokeStyle = d > 0.05 ? `rgba(185,242,124,${0.15 + d * 0.6})` : "rgba(233,220,192,0.16)";
+          ctx.strokeStyle = d > 0.05 ? `rgba(255,106,61,${0.15 + d * 0.6})` : "rgba(239,231,218,0.16)";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.roundRect(x + inset, fy + inset, face - inset * 2, face - inset * 2, 11);
           ctx.fill();
           ctx.stroke();
 
-          ctx.fillStyle = d > 0.05 ? `rgba(185,242,124,${0.3 + d * 0.7})` : "rgba(233,220,192,0.22)";
+          ctx.fillStyle = d > 0.05 ? `rgba(255,106,61,${0.3 + d * 0.7})` : "rgba(239,231,218,0.22)";
           ctx.fillText(LETTERS[(r * 7 + c * 3) % LETTERS.length], x + face / 2, fy + face / 2);
         }
       }

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 const COLS = 12;
 const ROWS = 8;
-const SHADES = ["#16211b", "#1b2a22", "#22352a", "#2b4034", "#122019"];
+const SHADES = ["#1d1a17", "#221e1a", "#2a2420", "#352d27", "#191614"];
 
 /**
  * A sticky screen covered in tiles. Scrolling shrinks them away in a scatter that sweeps from the

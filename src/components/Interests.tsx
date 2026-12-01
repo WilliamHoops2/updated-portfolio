@@ -27,8 +27,8 @@ const glyph =
   };
 
 const knight = glyph("♞︎", '"Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", serif');
-const bitcoinMark = glyph("₿", '"Inter", "Helvetica Neue", Arial, sans-serif', 800, 0.52);
-const shout = glyph("!?", '"Inter", "Helvetica Neue", Arial, sans-serif', 800, 0.46);
+const bitcoinMark = glyph("₿", 'system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif', 800, 0.52);
+const shout = glyph("!?", 'system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif', 800, 0.46);
 
 /** A manga shout bubble with "!?" punched out. (A kanji turned to mush: its strokes run along the scanlines.) */
 const burst: Silhouette = (ctx, w, h) => {
@@ -208,7 +208,7 @@ export function Interests() {
   return (
     <section id="interests" data-tour={tour.interests} className="py-14 md:py-16">
       <div className="mx-auto max-w-7xl px-6 md:pr-12 md:pl-12 dock:pl-28">
-        <h2 className="font-display text-[clamp(2.4rem,6vw,5.5rem)] leading-[0.95] font-extrabold tracking-tight text-cream">
+        <h2 className="font-display text-[clamp(2.4rem,6vw,5.5rem)] leading-[0.95] font-bold tracking-tight text-cream">
           Four things I keep <span className="text-signal">coming back to</span>
         </h2>
         <p className="mt-5 max-w-md text-cream/70">Pick a player and press start. Each one boots something to play with.</p>
@@ -274,13 +274,13 @@ export function Interests() {
             ) : (
               <div className="grid lg:min-h-[440px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
                 <div className="self-center px-5 pt-8 md:px-10 lg:py-10">
-                  <h3 className="font-pixel text-[clamp(3rem,8vw,6.5rem)] leading-[0.9] text-cream [text-shadow:5px_5px_0_#4e6851]">{p.tag}</h3>
+                  <h3 className="font-pixel text-[clamp(3rem,8vw,6.5rem)] leading-[0.9] text-cream [text-shadow:5px_5px_0_#8a4a32]">{p.tag}</h3>
                   <Typed text={p.line} />
                   <button
                     ref={startRef}
                     type="button"
                     onClick={start}
-                    className="mt-8 inline-flex items-center gap-3 bg-signal px-6 py-3.5 font-pixel text-sm text-ink uppercase shadow-[5px_5px_0_0_#e9dcc0] transition-[translate,box-shadow] duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_0_#e9dcc0] active:translate-x-[5px] active:translate-y-[5px] active:shadow-none"
+                    className="mt-8 inline-flex items-center gap-3 bg-signal px-6 py-3.5 font-pixel text-sm text-ink uppercase shadow-[5px_5px_0_0_#efe7da] transition-[translate,box-shadow] duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_0_#efe7da] active:translate-x-[5px] active:translate-y-[5px] active:shadow-none"
                   >
                     <span aria-hidden="true" className="motion-safe:animate-blink">▶</span>
                     Press start

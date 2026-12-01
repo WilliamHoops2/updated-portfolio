@@ -12,7 +12,7 @@ export function About() {
       <span id="about" aria-hidden className="pointer-events-none absolute top-[144vh] bottom-0 left-0 w-px" />
       <TileReveal
         cover={
-          <p className="font-display text-[clamp(3rem,10vw,9rem)] leading-none font-extrabold tracking-tight text-cream">
+          <p className="font-display text-[clamp(3rem,10vw,9rem)] leading-none font-bold tracking-tight text-cream">
             Hello<span className="text-signal">.</span>
           </p>
         }
@@ -20,7 +20,7 @@ export function About() {
         <div className="flex h-full items-center bg-ink px-6 md:pr-12 md:pl-12 dock:pl-28">
           <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <h2 className="font-display text-[clamp(2.6rem,6.4vw,6.4rem)] leading-[0.95] font-extrabold tracking-tight text-cream">
+              <h2 className="font-display text-[clamp(2.6rem,6.4vw,6.4rem)] leading-[0.95] font-bold tracking-tight text-cream">
                 {statement.before} <span className="text-signal">{statement.highlight}</span>
               </h2>
               <div className="mt-8 max-w-2xl space-y-5 text-base leading-relaxed text-cream/85 md:text-lg xl:text-xl">

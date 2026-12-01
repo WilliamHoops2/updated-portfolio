@@ -17,7 +17,7 @@ export function TypeWall({ rows, className }: { rows: string[][]; className?: st
                   <span
                     key={i}
                     className={cn(
-                      "cursor-default font-display leading-[0.95] font-extrabold tracking-tight whitespace-nowrap transition-all duration-300",
+                      "cursor-default font-display leading-[0.95] font-bold tracking-tight whitespace-nowrap transition-all duration-300",
                       size,
                       solid
                         ? "text-cream"

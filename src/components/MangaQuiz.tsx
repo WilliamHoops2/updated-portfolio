@@ -1,8 +1,8 @@
 import { useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
-const PAPER = "#e9dcc0";
-const INK = "#0f1612";
+const PAPER = "#efe7da";
+const INK = "#131110";
 
 /** Clue one: a red basketball tank top, SHOHOKU arched over the 10. */
 function Jersey() {
@@ -28,7 +28,7 @@ function Jersey() {
           <path d={trim} stroke={PAPER} strokeWidth="7" />
         </g>
         <path d="M70 80Q78 110 72 136M132 84Q125 110 130 136" fill="none" stroke={INK} strokeOpacity="0.25" strokeWidth="1.5" />
-        <g fontWeight="800" fontFamily="'Bricolage Grotesque', Inter, sans-serif" fill={INK} stroke={PAPER} paintOrder="stroke">
+        <g fontWeight="800" fontFamily="'Bricolage Grotesque', system-ui, sans-serif" fill={INK} stroke={PAPER} paintOrder="stroke">
           <text fontSize="16" letterSpacing="0.5" strokeWidth="2.5" textAnchor="middle">
             <textPath href={`#${arc}`} startOffset="50%">
               SHOHOKU
@@ -99,7 +99,7 @@ const ROUNDS: Round[] = [
   },
   {
     art: <Behelit />,
-    paper: "bg-[#e9dcc0]",
+    paper: "bg-[#efe7da]",
     answer: "Berserk",
     options: ["Vagabond", "Claymore", "Vinland Saga", "Berserk"],
     reveal: "The Crimson Behelit · Egg of the King",
@@ -138,13 +138,13 @@ export function MangaQuiz() {
     focusSoon("[data-option]");
   };
 
-  const button = "bg-signal px-4 py-2.5 font-pixel text-xs text-ink uppercase shadow-[3px_3px_0_0_#e9dcc0] transition-[translate,box-shadow] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0_0_#e9dcc0] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none";
+  const button = "bg-signal px-4 py-2.5 font-pixel text-xs text-ink uppercase shadow-[3px_3px_0_0_#efe7da] transition-[translate,box-shadow] duration-100 hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0_0_#efe7da] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none";
 
   if (!q) {
     return (
       <div ref={root} className="grid justify-items-center gap-4 py-10 text-center">
         <p className="font-mono text-xs tracking-wider text-cream/60 uppercase">Final score</p>
-        <p className="font-pixel text-6xl text-signal [text-shadow:4px_4px_0_#4e6851]">
+        <p className="font-pixel text-6xl text-signal [text-shadow:4px_4px_0_#8a4a32]">
           {score}/{ROUNDS.length}
         </p>
         <p className="font-mono text-sm text-cream/80">{VERDICT[Math.round((score / ROUNDS.length) * (VERDICT.length - 1))]}</p>
@@ -165,14 +165,14 @@ export function MangaQuiz() {
       </div>
 
       {/* The clue, drawn as a manga panel: paper, ink border, dot screentone. */}
-      <div className={`relative aspect-[4/3] overflow-hidden border-[3px] border-ink shadow-[6px_6px_0_0_#b9f27c] ${q.paper}`}>
+      <div className={`relative aspect-[4/3] overflow-hidden border-[3px] border-ink shadow-[6px_6px_0_0_#ff6a3d] ${q.paper}`}>
         {q.speed && (
-          <div aria-hidden="true" className="absolute -inset-1/2 bg-[repeating-conic-gradient(rgba(15,22,18,0.16)_0_2deg,transparent_2deg_6deg)] motion-safe:animate-orbit" />
+          <div aria-hidden="true" className="absolute -inset-1/2 bg-[repeating-conic-gradient(rgba(19,17,16,0.16)_0_2deg,transparent_2deg_6deg)] motion-safe:animate-orbit" />
         )}
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(15,22,18,0.28)_1.2px,transparent_1.7px)] bg-[length:7px_7px]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(19,17,16,0.28)_1.2px,transparent_1.7px)] bg-[length:7px_7px]" />
         {q.art}
         {answered ? (
-          <div className="absolute bottom-0 left-0 border-t-[3px] border-r-[3px] border-ink bg-[#e9dcc0] px-3 py-2 text-ink motion-safe:animate-pop">
+          <div className="absolute bottom-0 left-0 border-t-[3px] border-r-[3px] border-ink bg-[#efe7da] px-3 py-2 text-ink motion-safe:animate-pop">
             <p className="font-mono text-xs tracking-wider text-pine uppercase">{q.reveal}</p>
             <p className="font-pixel text-base md:text-lg">{q.answer}</p>
           </div>

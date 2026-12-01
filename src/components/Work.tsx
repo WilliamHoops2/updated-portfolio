@@ -48,7 +48,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
                 role="tab"
                 aria-selected={g.kind === group}
                 onClick={() => switchGroup(g.kind)}
-                className={`rounded-full px-4 py-2 font-mono text-xs tracking-wider uppercase ring-1 transition ${
+                className={`rounded-full px-4 py-2 text-sm font-medium ring-1 transition ${
                   g.kind === group ? "bg-signal text-ink ring-signal" : "text-cream/70 ring-cream/20 hover:text-cream"
                 }`}
               >
@@ -62,7 +62,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
             </div>
 
             <article key={project.id} className="animate-pop" style={projectVars(project)}>
-              <div className="flex h-[18svh] short:hidden items-center justify-center gap-3 overflow-hidden rounded-[20px] border border-cream/10 bg-[radial-gradient(ellipse_at_50%_100%,rgba(78,104,81,0.45),transparent_70%)] lg:h-[min(46vh,32rem)] lg:gap-4">
+              <div className="flex h-[18svh] short:hidden items-center justify-center gap-3 overflow-hidden rounded-[20px] border border-cream/10 bg-[radial-gradient(ellipse_at_50%_100%,rgba(138,74,50,0.45),transparent_70%)] lg:h-[min(46vh,32rem)] lg:gap-4">
                 {kind === "app" ? (
                   project.gallery.slice(0, 3).map((g, i) => (
                     <div
@@ -91,7 +91,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
                 <button
                   type="button"
                   onClick={() => onOpen(project.id)}
-                  className="ml-auto rounded-full bg-signal px-5 py-2.5 font-mono text-xs font-medium tracking-wider text-ink uppercase transition hover:bg-cream"
+                  className="ml-auto rounded-full bg-signal px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-cream"
                 >
                   Open project →
                 </button>

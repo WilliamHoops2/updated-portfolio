@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 const S = { fill: "none", strokeWidth: 3, strokeLinecap: "round", strokeLinejoin: "round" } as const;
-const cream = { ...S, stroke: "#e9dcc0" };
-const signal = { ...S, stroke: "#b9f27c" };
+const cream = { ...S, stroke: "#efe7da" };
+const signal = { ...S, stroke: "#ff6a3d" };
 
 /** One simple line drawing per chapter of the path, shown until a real photo is added to public/path/. */
 export const pathArt: ReactNode[] = [

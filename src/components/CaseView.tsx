@@ -17,7 +17,7 @@ interface CaseViewProps {
 
 const two = (n: number) => String(n).padStart(2, "0");
 const pill =
-  "rounded-full px-4 py-2 font-mono text-xs tracking-wider text-cream/80 uppercase ring-1 ring-cream/15 transition hover:bg-cream hover:text-ink focus-visible:outline-2 focus-visible:outline-signal";
+  "rounded-full px-4 py-2 text-sm font-medium text-cream/80 ring-1 ring-cream/15 transition hover:bg-cream hover:text-ink focus-visible:outline-2 focus-visible:outline-signal";
 /** Sections land one after another; skipped entirely under reduced motion. */
 const rise = (i: number): CSSProperties => ({ animationDelay: `${i * 80}ms` });
 const RISE = "motion-safe:animate-pop";
@@ -134,7 +134,7 @@ export function CaseView({ project, onClose, onGo }: CaseViewProps) {
         >
           <header className={RISE} style={rise(0)}>
             <Eyebrow>{`${project.category} · ${project.year}`}</Eyebrow>
-            <h2 className="font-display text-[clamp(3rem,9vw,7.5rem)] leading-[0.9] font-extrabold tracking-tight [overflow-wrap:anywhere]">
+            <h2 className="font-display text-[clamp(3rem,9vw,7.5rem)] leading-[0.9] font-bold tracking-tight [overflow-wrap:anywhere]">
               {project.title}
               <span className="text-signal">.</span>
             </h2>
@@ -155,7 +155,7 @@ export function CaseView({ project, onClose, onGo }: CaseViewProps) {
 
             <SpotlightCard
               theme="dark"
-              spotlightColor="rgba(185, 242, 124, 0.18)"
+              spotlightColor="rgba(255,106,61, 0.18)"
               className="self-start p-6! lg:col-span-5"
             >
               <dl className="divide-y divide-cream/10">
@@ -164,7 +164,7 @@ export function CaseView({ project, onClose, onGo }: CaseViewProps) {
                     key={label}
                     className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-3 first:pt-0 last:pb-0"
                   >
-                    <dt className="font-mono text-xs tracking-widest text-cream/50 uppercase">
+                    <dt className="text-xs font-semibold tracking-widest text-cream/60 uppercase">
                       {label}
                     </dt>
                     <dd className="text-sm text-cream md:text-base">{value}</dd>
@@ -178,9 +178,9 @@ export function CaseView({ project, onClose, onGo }: CaseViewProps) {
                   target="_blank"
                   rel="noreferrer"
                   theme="dark"
-                  color="#b9f27c"
+                  color="#ff6a3d"
                   radius={999}
-                  className="mt-6 w-full font-mono text-xs tracking-wider uppercase"
+                  className="mt-6 w-full text-sm font-medium"
                 >
                   Visit project ↗
                 </StarBorder>
@@ -218,7 +218,7 @@ export function CaseView({ project, onClose, onGo }: CaseViewProps) {
             style={rise(3)}
           >
             <div
-              className={`rounded-[24px] border border-cream/10 bg-[radial-gradient(ellipse_at_50%_100%,rgba(78,104,81,0.45),transparent_70%)] p-4 sm:p-8 md:p-12 [&_.media--empty>span]:hidden ${
+              className={`rounded-[24px] border border-cream/10 bg-[radial-gradient(ellipse_at_50%_100%,rgba(138,74,50,0.45),transparent_70%)] p-4 sm:p-8 md:p-12 [&_.media--empty>span]:hidden ${
                 kind === "app"
                   ? "flex flex-wrap justify-center gap-4 sm:gap-8"
                   : "grid gap-6 md:grid-cols-2"
@@ -272,10 +272,10 @@ export function CaseView({ project, onClose, onGo }: CaseViewProps) {
             className="group mt-16 flex w-full items-center justify-between gap-6 rounded-[24px] border border-cream/10 p-6 text-left transition hover:border-signal/60 focus-visible:outline-2 focus-visible:outline-signal md:mt-24 md:p-10"
           >
             <span className="min-w-0">
-              <span className="block font-mono text-xs tracking-widest text-cream/50 uppercase">
+              <span className="block text-xs font-semibold tracking-widest text-cream/60 uppercase">
                 Next project · {next.category}
               </span>
-              <span className="mt-2 block truncate font-display text-[clamp(2rem,6vw,4.5rem)] leading-none font-extrabold tracking-tight transition group-hover:text-signal">
+              <span className="mt-2 block truncate font-display text-[clamp(2rem,6vw,4.5rem)] leading-none font-bold tracking-tight transition group-hover:text-signal">
                 {next.title}
               </span>
             </span>
