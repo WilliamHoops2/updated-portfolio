@@ -220,7 +220,7 @@ export const projects: Project[] = [
   {
     id: "terraloka",
     title: "Terraloka",
-    category: "iOS App · Aura farm",
+    category: "iOS App · Group Project",
     year: "2026",
     blurb: "Turn an iPhone and a microscope into a soil test that takes minutes, not weeks.",
     overview:
@@ -242,9 +242,34 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "jinri",
+    title: "JinRi",
+    category: "iOS & macOS App · Solo Project",
+    year: "2026",
+    blurb: "A Chinese wall calendar you tear a page off each day, and write on with a brush.",
+    overview:
+      "JinRi brings the paper almanac to your devices. Each day is a page that stays on top until you tear it off, showing the lunar date, zodiac and the day's do's and don'ts. You can write on the page with a brush, and your drawings follow you across your devices.",
+    role: "Design & development",
+    platform: "iOS, macOS",
+    highlights: [
+      "A tear-off page with page-curl and haptic feedback, mirrored in a home-screen widget.",
+      "Brush and eraser drawing straight on each day's page, with undo.",
+      "Daily 宜/忌 almanac built on the 建除十二神 day officers, in a standalone Swift package with tests.",
+      "Sync through private iCloud (CloudKit), or directly between nearby devices over Multipeer when iCloud isn't available.",
+    ],
+    gallery: [
+      { variant: "splash", caption: "Today and the month", src: `${BASE}projects/jinri/light.jpg` },
+      { variant: "cards", caption: "Home-screen widgets", src: `${BASE}projects/jinri/widgets.jpg` },
+      { variant: "waves", caption: "Dark mode", src: `${BASE}projects/jinri/dark.jpg` },
+    ],
+    tags: ["SwiftUI", "WidgetKit", "CloudKit", "App Intents"],
+    colors: [INK, ORCHID],
+    href: "https://github.com/WilliamHoops2/JinRi",
+  },
+  {
     id: "charmz",
     title: "Charmz",
-    category: "iOS App",
+    category: "iOS App · Group Project",
     year: "2026",
     blurb: "A charm-collecting app with 3D keychains, physics-based collages and nearby trading.",
     overview:
@@ -268,7 +293,7 @@ export const projects: Project[] = [
   {
     id: "chessup",
     title: "ChessUp",
-    category: "iOS App · Computer Vision",
+    category: "iOS App · Solo Project",
     year: "2026",
     blurb: "Point your camera at a real chessboard and play against an engine, with spoken moves.",
     overview:
@@ -292,7 +317,7 @@ export const projects: Project[] = [
   {
     id: "fisch",
     title: "fisch",
-    category: "iOS App · Widgets",
+    category: "iOS App · Group Project",
     year: "2026",
     blurb: "A pixel-art focus timer where a pet grows while you stay off your phone.",
     overview:
@@ -308,6 +333,7 @@ export const projects: Project[] = [
       { variant: "timer", caption: "Focus session", src: `${BASE}projects/fisch/focus.jpg` },
       { variant: "splash", caption: "Your pet", src: `${BASE}projects/fisch/home.jpg` },
       { variant: "chart", caption: "Pet collection", src: `${BASE}projects/fisch/pets.jpg` },
+      { variant: "cards", caption: "Home-screen widgets", src: `${BASE}projects/fisch/widgets.jpg` },
     ],
     tags: ["SwiftUI", "WidgetKit", "Live Activities"],
     colors: [INK, ORCHID],
@@ -316,7 +342,7 @@ export const projects: Project[] = [
   {
     id: "tantrum-noya",
     title: "TantrumNoYa",
-    category: "iOS App · Accessibility",
+    category: "iOS App · Group Project",
     year: "2026",
     blurb: "A calm-down companion that guides caregivers through steps when a child is overwhelmed.",
     overview:

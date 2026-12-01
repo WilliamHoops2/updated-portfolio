@@ -80,7 +80,7 @@ export function Work({ onOpen }: { onOpen: (id: string) => void }) {
                 )}
               </div>
               <p className="mt-4 font-mono text-xs tracking-widest text-signal uppercase">
-                {project.category} · {project.year} · {project.platform}
+                {project.category} · {project.year}
               </p>
               <h3 className="mt-2 font-display text-3xl font-bold text-cream md:text-4xl">{project.title}</h3>
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-cream/70 md:text-base">{project.blurb}</p>
