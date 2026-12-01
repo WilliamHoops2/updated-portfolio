@@ -6,7 +6,7 @@ const pick = () => NOISE[Math.floor(Math.random() * NOISE.length)];
 
 /**
  * Text that locks on like a tuned signal: static first, then each letter resolves left to right.
- * Give it several words and it retunes to the next one on a timer; hover to scan again.
+ * Give it several words and it retunes to the next one on a timer.
  */
 export function SignalType({ words, interval = 3400, className }: { words: string[]; interval?: number; className?: string }) {
   const [shown, setShown] = useState<{ ch: string; locked: boolean }[]>(() =>
@@ -50,7 +50,7 @@ export function SignalType({ words, interval = 3400, className }: { words: strin
   }, [words, interval]);
 
   return (
-    <span className={cn("relative inline-block whitespace-nowrap", className)} onPointerEnter={() => tune(words[index.current])}>
+    <span className={cn("relative inline-block whitespace-nowrap", className)}>
       <span className="sr-only">{words.join(", ")}</span>
       <span aria-hidden="true" className="invisible">{widest}</span>
       <span aria-hidden="true" className="absolute inset-0">
