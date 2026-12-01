@@ -32,9 +32,7 @@ export default function App() {
           <Toolkit />
           <Work onOpen={openCase} />
           <Reel onOpen={openCase} />
-        </div>
-        <Interests />
-        <div className="contents">
+          <Interests />
           <Contact />
         </div>
       </main>

@@ -7,15 +7,19 @@
 
 export type AssetId = "btc" | "ihsg";
 
-/** The three ranges both charts share. */
-export type RangeId = "1M" | "3M" | "1Y";
-export const RANGES: RangeId[] = ["1M", "3M", "1Y"];
+/** The three ranges both charts share: a day, a month, a year. */
+export type RangeId = "1D" | "1M" | "1Y";
+export const RANGES: RangeId[] = ["1D", "1M", "1Y"];
 
-/** How many daily candles each range needs (Bitcoin). */
-const DAYS: Record<RangeId, number> = { "1M": 30, "3M": 90, "1Y": 365 };
-
-/** The same ranges in Yahoo's wording (IHSG). */
-const YAHOO_RANGE: Record<RangeId, string> = { "1M": "1mo", "3M": "3mo", "1Y": "1y" };
+/**
+ * The candles each range needs, in each source's own wording. A day is drawn from 15-minute
+ * candles (Yahoo: 5-minute); a month and a year from daily ones.
+ */
+const CANDLES: Record<RangeId, { count: number; binance: string; bybit: string; coinbase: number; yahoo: string }> = {
+  "1D": { count: 96, binance: "15m", bybit: "15", coinbase: 900, yahoo: "range=1d&interval=5m" },
+  "1M": { count: 30, binance: "1d", bybit: "D", coinbase: 86400, yahoo: "range=1mo&interval=1d" },
+  "1Y": { count: 365, binance: "1d", bybit: "D", coinbase: 86400, yahoo: "range=1y&interval=1d" },
+};
 
 /** One point on the chart: t = time in milliseconds, v = price (or index level). */
 export interface Point {
@@ -85,7 +89,7 @@ function requirePoints(points: Point[], source: string): Point[] {
  * We use the market-data-only host, which is meant for exactly this kind of read-only use.
  */
 async function bitcoinFromBinance(range: RangeId, signal?: AbortSignal): Promise<Point[]> {
-  const url = `https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=${DAYS[range]}`;
+  const url = `https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=${CANDLES[range].binance}&limit=${CANDLES[range].count}`;
   const rows = await getJson<unknown[][]>(url, signal);
   if (!Array.isArray(rows)) throw new Error("unexpected answer");
   return requirePoints(
@@ -105,7 +109,7 @@ interface BybitKlineResponse {
 }
 
 async function bitcoinFromBybit(range: RangeId, signal?: AbortSignal): Promise<Point[]> {
-  const url = `https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=D&limit=${DAYS[range]}`;
+  const url = `https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=${CANDLES[range].bybit}&limit=${CANDLES[range].count}`;
   const json = await getJson<BybitKlineResponse>(url, signal);
   const list = json.result?.list;
   if (json.retCode !== 0 || !Array.isArray(list)) throw new Error(json.retMsg || "unexpected answer");
@@ -119,13 +123,13 @@ async function bitcoinFromBybit(range: RangeId, signal?: AbortSignal): Promise<P
  * It returns at most 300 candles, so the 1Y range shows the latest 300 days.
  */
 async function bitcoinFromCoinbase(range: RangeId, signal?: AbortSignal): Promise<Point[]> {
-  const url = "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400";
+  const url = `https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=${CANDLES[range].coinbase}`;
   const rows = await getJson<number[][]>(url, signal);
   if (!Array.isArray(rows)) throw new Error("unexpected answer");
   const points = rows
     .map((row) => ({ t: row[0] * 1000, v: row[4] }))
     .sort((a, b) => a.t - b.t)
-    .slice(-Math.min(DAYS[range], 300));
+    .slice(-Math.min(CANDLES[range].count, 300));
   return requirePoints(points, "Coinbase");
 }
 
@@ -178,7 +182,7 @@ interface YahooChartResponse {
  */
 async function fetchIhsg(range: RangeId, signal?: AbortSignal): Promise<SeriesResult> {
   // %5E is an encoded "^", so this is the symbol ^JKSE (the Jakarta Composite Index).
-  const url = `${YAHOO_BASE}/v8/finance/chart/%5EJKSE?range=${YAHOO_RANGE[range]}&interval=1d`;
+  const url = `${YAHOO_BASE}/v8/finance/chart/%5EJKSE?${CANDLES[range].yahoo}`;
   const json = await getJson<YahooChartResponse>(url, signal);
 
   const result = json.chart?.result?.[0];

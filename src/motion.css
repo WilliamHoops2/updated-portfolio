@@ -88,13 +88,11 @@
 /* Section headings: --p (from useScrollProgress on the section) slides the first word in from the left and
    the last from the right, so they close on the middle words and never cross. `translate` sits beside the
    transform that raises each word out of its mask. */
-.work__heading .sw:first-child,
-.desk__heading .sw:first-child {
+.work__heading .sw:first-child {
   translate: calc((1 - var(--p, 1)) * -9vw) 0;
 }
 
-.work__heading .sw:last-child,
-.desk__heading .sw:last-child {
+.work__heading .sw:last-child {
   translate: calc((1 - var(--p, 1)) * 9vw) 0;
 }
 

@@ -171,250 +171,6 @@
   letter-spacing: -0.03em;
 }
 
-/* ── Interests: a 2x2 deck of trading cards ── */
-.desk {
-  padding-block: clamp(72px, 10vw, 140px);
-}
-
-.desk__head {
-  margin-bottom: clamp(28px, 4vw, 56px);
-}
-
-.desk__heading {
-  font-size: clamp(56px, 13vw, 220px);
-  font-weight: 800;
-  line-height: 0.85;
-  letter-spacing: -0.055em;
-}
-
-.desk__intro {
-  max-width: 48ch;
-  margin-top: 24px;
-  color: var(--muted);
-  font-size: clamp(16px, 1.3vw, 19px);
-  line-height: 1.5;
-}
-
-/* One row that slides: native scroll-snap (so swipe works), driven on a timer from Interests.tsx. */
-.deck {
-  position: relative;
-  display: flex;
-  gap: clamp(12px, 1.6vw, 24px);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  /* Room for the hover lift and shadow, which overflow would otherwise clip. */
-  padding: 16px calc(100% - clamp(280px, 46vw, 620px)) 40px 0; /* end padding lets the last card reach the left edge */
-  margin: -16px 0 -40px;
-}
-
-.deck::-webkit-scrollbar {
-  display: none;
-}
-
-.deck > .tcard {
-  flex: 0 0 clamp(280px, 46vw, 620px);
-  scroll-snap-align: start;
-}
-
-.deckwrap {
-  display: grid;
-  gap: 24px;
-}
-
-.deck__nav {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.deck__btn {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px var(--line);
-  transition: background 0.25s, color 0.25s;
-}
-
-.deck__btn:hover {
-  background: var(--fg);
-  color: var(--bg);
-}
-
-.deck__dots {
-  display: flex;
-  gap: 8px;
-}
-
-/* The active dot stretches and fills over one slide, so you can see the next one coming. */
-.deck__dot {
-  position: relative;
-  width: 10px;
-  height: 10px;
-  overflow: hidden;
-  border-radius: 5px;
-  background: var(--line);
-  transition: width 0.4s var(--ease);
-}
-
-.deck__dot.is-on {
-  width: 48px;
-}
-
-.deck__dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--accent-text);
-  transform-origin: left;
-  transform: scaleX(0);
-}
-
-.deck__dot.is-on::after {
-  transform: scaleX(1);
-}
-
-.deck__dot.is-on.is-playing::after {
-  animation: dotfill var(--ms) linear forwards;
-}
-
-@keyframes dotfill {
-  from { transform: scaleX(0); }
-}
-
-.tcard {
-  position: relative;
-  --c-bg: var(--surface);
-  --c-fg: var(--fg);
-  min-width: 0;
-  border-radius: var(--radius);
-  background: var(--c-bg);
-  color: var(--c-fg);
-  box-shadow: 0 0 0 1px var(--line);
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.25s var(--ease), translate 0.8s var(--ease), rotate 0.8s var(--ease), opacity 0.6s;
-  /* Dealt in: starts below and skewed, then each card lands in turn. */
-  translate: 0 70px;
-  rotate: calc((var(--i) - 1.5) * 4deg);
-  opacity: 0;
-  transition-delay: 0s, calc(var(--i) * 110ms), calc(var(--i) * 110ms), calc(var(--i) * 110ms);
-}
-
-.deck.is-dealt .tcard {
-  translate: 0 0;
-  rotate: 0deg;
-  opacity: 1;
-}
-
-/* Light that follows the pointer across the face. */
-.tcard::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s;
-  background: radial-gradient(circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.5) * 100%), rgba(255, 255, 255, 0.22), transparent 55%);
-}
-
-.tcard:not(.is-open):hover::after {
-  opacity: 1;
-}
-
-/* 60-30-10: one card each in cream-ish, ink and pine; the fourth echoes the first. */
-.tcard--1 { --c-bg: var(--p-ink); --c-fg: var(--p-cream); }
-.tcard--2 { --c-bg: var(--p-orchid); --c-fg: #f1e6cf; }
-.tcard--3 { --c-bg: color-mix(in srgb, var(--p-ink) 9%, var(--p-cream)); }
-
-.tcard.is-open {
-  transform: none;
-}
-
-.tcard:not(.is-open):hover {
-  z-index: 1;
-  box-shadow: 0 0 0 1px var(--line), 0 28px 50px -24px rgba(var(--p-ink-rgb), 0.6);
-}
-
-.tcard__face {
-  position: relative;
-  display: grid;
-  gap: 10px;
-  align-content: start;
-  width: 100%;
-  min-height: clamp(260px, 28vw, 380px);
-  padding: clamp(18px, 2vw, 28px);
-  overflow: hidden;
-  text-align: left;
-}
-
-.tcard__top {
-  display: flex;
-  justify-content: space-between;
-  opacity: 0.7;
-}
-
-.tcard__glyph {
-  position: absolute;
-  right: 4%;
-  bottom: -8%;
-  font-family: var(--font-serif);
-  font-size: clamp(140px, 18vw, 280px);
-  line-height: 1;
-  opacity: 0.12;
-  pointer-events: none;
-  /* The mark drifts against the tilt, so the card has depth. */
-  translate: calc((0.5 - var(--mx, 0.5)) * 36px) calc((0.5 - var(--my, 0.5)) * 36px);
-  transition: translate 0.2s var(--ease), opacity 0.3s;
-}
-
-.tcard:hover .tcard__glyph {
-  opacity: 0.22;
-}
-
-.tcard__title {
-  margin-top: auto;
-  font-family: var(--font-serif);
-  font-size: clamp(36px, 4.4vw, 72px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.tcard__line {
-  max-width: 40ch;
-  line-height: 1.45;
-  opacity: 0.8;
-}
-
-.tcard__toy {
-  min-width: 0;
-  margin-top: 24px;
-  padding: clamp(16px, 2vw, 24px);
-  border-radius: 16px;
-  background: var(--bg);
-  color: var(--fg);
-  /* The toys were drawn for a dark card; keep their palette whatever tone the page is in. */
-  --bg: #0a0e11;
-  --surface: #131a20;
-  --fg: #f2f1ec;
-  --muted: #8b9298;
-  --line: rgba(242, 241, 236, 0.16);
-  --accent: var(--p-orchid);
-  --accent-fg: #0a0e11;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tcard {
-    translate: 0 0;
-    rotate: 0deg;
-    opacity: 1;
-    transition: none;
-  }
-}
-
 /* ── Responsive ──────────────────────────────────────────── */
 @media (max-width: 900px) {
   .work__row {
@@ -435,7 +191,6 @@
 }
 
 .work__heading,
-.desk__heading,
 .contact__title,
 .statement__text,
 .hero__line2,
@@ -450,7 +205,6 @@
 
 /* Accent words go italic, which is where a serif earns its keep. */
 .work__heading em,
-.desk__heading em,
 .contact__title em,
 .statement__text em,
 .hero__line2 em {
@@ -497,11 +251,6 @@
 .work {
   padding-top: clamp(64px, 8vw, 112px);
   padding-bottom: clamp(40px, 5vw, 72px);
-}
-
-.desk {
-  padding-top: clamp(40px, 5vw, 72px);
-  padding-bottom: clamp(56px, 7vw, 96px);
 }
 
 .contact {

@@ -1,7 +1,23 @@
 /* ───────────────────────────────────────────────────────────
-   Interests toys: chess puzzle, hoop game, market chart, manga panels.
-   The cards they sit in live in work.css (.desk / .card).
+   Interests toys: chess puzzle, hoop game, market chart. (The manga quiz is Tailwind, in MangaQuiz.tsx.)
+   The arcade cabinet they boot inside is Tailwind, in Interests.tsx.
    ─────────────────────────────────────────────────────────── */
+
+/* The inset screen a toy runs on. The toys were drawn for this dark palette; keep it whatever the page tone. */
+.toybox {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--fg);
+  --bg: #0a0e11;
+  --surface: #131a20;
+  --fg: #f2f1ec;
+  --muted: #8b9298;
+  --line: rgba(242, 241, 236, 0.16);
+  --accent: var(--p-orchid);
+  --accent-fg: #0a0e11;
+}
 
 /* ── Shared small pieces ─────────────────────────────────── */
 .pill {
@@ -516,167 +532,6 @@
   color: var(--accent);
 }
 
-/* ── Manga panels ────────────────────────────────────────── */
-/* A little page: paper, ink gutters, two panels at different heights. */
-.manga {
-  --ink: #0a0e11;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding: 8px;
-  border: 3px solid var(--ink);
-  background: #f6f1e4;
-  box-shadow: 6px 6px 0 var(--ink);
-}
-
-.panel-art {
-  position: relative;
-  display: block;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  border: 3px solid var(--ink);
-  color: var(--ink);
-  text-align: left;
-}
-
-.panel-art--vagabond {
-  margin-top: 28px;
-  background:
-    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.12) 1px, transparent 1.5px) 0 0 / 6px 6px,
-    #ebe5d6;
-}
-
-.panel-art--slam {
-  margin-bottom: 28px;
-  background:
-    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.28) 1.2px, transparent 1.7px) 0 0 / 7px 7px,
-    #ffb703;
-}
-
-.panel-art:hover .panel-art__art {
-  transform: scale(1.05);
-}
-
-.panel-art__art {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  transition: transform 0.6s var(--ease);
-}
-
-.speed {
-  position: absolute;
-  inset: -50%;
-  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(0, 0, 0, 0.18) 0 2deg, transparent 2deg 6deg);
-  animation: spin 40s linear infinite;
-}
-
-.jersey {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  width: 56%;
-  transform: translate(-50%, -50%) rotate(-6deg);
-  filter: drop-shadow(5px 6px 0 rgba(0, 0, 0, 0.35));
-}
-
-.sfx {
-  position: absolute;
-  top: 8%;
-  left: 6%;
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: clamp(20px, 2.6vw, 32px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  paint-order: stroke fill;
-  -webkit-text-stroke: 5px var(--ink);
-  transform: rotate(-9deg);
-}
-
-.ensou {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  width: 70%;
-  transform: translate(-50%, -50%);
-}
-
-.kanji {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  font-size: clamp(20px, 2.6vw, 32px);
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  writing-mode: vertical-rl;
-}
-
-.hanko {
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  background: #c1121f;
-  color: #f6f1e4;
-  font-size: 16px;
-  font-weight: 800;
-}
-
-/* Caption box, like the narration boxes in a real page. */
-.panel-art__label {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  display: flex;
-  flex-direction: column;
-  max-width: 92%;
-  padding: 6px 10px 7px;
-  border-top: 3px solid var(--ink);
-  border-right: 3px solid var(--ink);
-  background: #fff;
-}
-
-.panel-art__label small {
-  color: #555;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.panel-art__label strong {
-  font-size: clamp(16px, 1.8vw, 22px);
-  letter-spacing: -0.03em;
-}
-
-.panel-art__note {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: #fff;
-  color: var(--p-ink);
-  font-size: clamp(15px, 1.6vw, 20px);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  text-align: center;
-  opacity: 0;
-  transform: scale(0.96);
-  pointer-events: none;
-  transition: opacity 0.35s, transform 0.45s var(--ease);
-}
-
-.panel-art.is-flipped .panel-art__note {
-  opacity: 1;
-  transform: none;
-}
-
 /* ── Keyframes ───────────────────────────────────────────── */
 @keyframes net {
   0% {
@@ -690,12 +545,6 @@
   }
   100% {
     transform: scaleY(1);
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
   }
 }
 
@@ -713,7 +562,6 @@
 
 /* ── Responsive ──────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .speed,
   .market__skeleton {
     animation: none;
   }

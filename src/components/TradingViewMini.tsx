@@ -6,7 +6,7 @@ import type { RangeId } from "../lib/marketData";
 const SCRIPT_SRC = "https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js";
 
 /** Our range names → TradingView's. ("12M" means twelve months.) */
-const TV_RANGE: Record<RangeId, string> = { "1M": "1M", "3M": "3M", "1Y": "12M" };
+const TV_RANGE: Record<RangeId, string> = { "1D": "1D", "1M": "1M", "1Y": "12M" };
 
 interface TradingViewMiniProps {
   /** TradingView symbol, e.g. "IDX:COMPOSITE". */

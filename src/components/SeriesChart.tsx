@@ -11,8 +11,11 @@ const PAD = 10;
 const UP = "#22c55e";
 const DOWN = "#ef4444";
 
-const formatDate = (t: number) =>
-  new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+/** The hover readout: a time of day on the 1D chart, a date otherwise. */
+const formatDate = (t: number, range: RangeId) =>
+  range === "1D"
+    ? new Date(t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })
+    : new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 interface SeriesChartProps {
   data: SeriesResult | null;
@@ -135,7 +138,7 @@ export function SeriesChart({ data, loading, error, retry, range, label, sub, fo
       sub={
         <>
           {sub}
-          {hasData && <> · {hover !== null ? formatDate(activeTime) : "latest"}</>}
+          {hasData && <> · {hover !== null ? formatDate(activeTime, range) : "latest"}</>}
         </>
       }
       plot={plot}
