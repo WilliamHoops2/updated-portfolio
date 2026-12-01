@@ -190,19 +190,24 @@ export function CaseView({ project, onClose, onGo }: CaseViewProps) {
 
           {(project.myRole || project.learned) && (
             <div className={`${RISE} mt-14 grid gap-10 md:mt-20 md:grid-cols-2 md:gap-16`} style={rise(2)}>
-              {[
-                ["My role", project.myRole],
-                ["What I learned", project.learned],
-              ].map(
-                ([label, text]) =>
-                  text && (
-                    <section key={label} aria-label={label}>
-                      <Eyebrow>{label!}</Eyebrow>
-                      <p className="max-w-[60ch] text-base leading-relaxed whitespace-pre-line text-cream/85 md:text-lg">
-                        {text}
-                      </p>
-                    </section>
-                  ),
+              {project.myRole && (
+                <section aria-label="My role">
+                  <Eyebrow>My role</Eyebrow>
+                  <ul className="max-w-[60ch] space-y-2 text-base leading-relaxed text-cream/85 md:text-lg">
+                    {project.myRole.map((t) => (
+                      <li key={t} className="flex gap-3">
+                        <span aria-hidden className="mt-[0.65em] size-1.5 shrink-0 rounded-full bg-signal" />
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {project.learned && (
+                <section aria-label="What I learned">
+                  <Eyebrow>What I learned</Eyebrow>
+                  <p className="max-w-[60ch] text-base leading-relaxed text-cream/85 md:text-lg">{project.learned}</p>
+                </section>
               )}
             </div>
           )}

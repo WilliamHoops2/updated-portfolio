@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { path } from "../data/content";
 import { useSectionProgress } from "../hooks/useSectionProgress";
-import { Eyebrow } from "./Eyebrow";
 import { pathArt } from "./pathArt";
 
 /** A vertical timeline: the heading stays pinned while the chapters scroll past, and the line fills as you go. */
@@ -27,7 +26,6 @@ export function Path() {
     <section id="path" className="relative px-6 py-14 md:pr-12 dock:pl-28 md:pl-12 md:py-16">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
         <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-          <Eyebrow>02 / Path</Eyebrow>
           <h2 className="font-display text-[clamp(2.4rem,6vw,5.5rem)] leading-[0.95] font-extrabold tracking-tight text-cream">
             From the classroom to <span className="text-signal">SwiftUI</span>
           </h2>

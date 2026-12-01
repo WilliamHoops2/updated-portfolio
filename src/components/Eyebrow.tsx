@@ -1,6 +1,6 @@
 import ShinyText from "./rb/ShinyText";
 
-/** The numbered label above every section, with a slow shine passing through it. */
+/** The small label above a block in the project view, with a slow shine passing through it. */
 export function Eyebrow({ children }: { children: string }) {
   return (
     <p className="mb-5 flex items-center gap-2.5 font-mono text-xs tracking-widest uppercase">

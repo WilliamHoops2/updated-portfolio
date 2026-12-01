@@ -1,6 +1,6 @@
 import { useEffect, useState, type PointerEvent, type FocusEvent } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Briefcase01Icon, Award01Icon, GameController01Icon, Home01Icon, Mail01Icon, UserIcon } from "@hugeicons/core-free-icons";
+import { Folder01Icon, Award01Icon, GameController01Icon, Home01Icon, Mail01Icon, UserIcon } from "@hugeicons/core-free-icons";
 import { profile } from "../data/content";
 import GlassIcons from "./rb/GlassIcons";
 
@@ -8,7 +8,7 @@ const LINKS = [
   ["Home", "#top", Home01Icon],
   ["About", "#about", UserIcon],
   ["Experience", "#path", Award01Icon],
-  ["Projects", "#work", Briefcase01Icon],
+  ["Projects", "#work", Folder01Icon],
   ["Hobbies", "#interests", GameController01Icon],
   ["Contact", "#contact", Mail01Icon],
 ] as const;

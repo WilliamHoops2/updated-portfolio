@@ -1,4 +1,3 @@
-import { Eyebrow } from "./Eyebrow";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent, ReactNode } from "react";
 import { useInView } from "../hooks/useInView";
@@ -122,7 +121,6 @@ export function Interests() {
   return (
     <section className="desk" id="interests" data-tour={tour.interests}>
       <div className="desk__head">
-        <Eyebrow>05 / Interests</Eyebrow>
         <h2 className="font-display text-[clamp(2.4rem,6vw,5.5rem)] leading-[0.95] font-extrabold tracking-tight text-cream">
           Four things I keep <span className="text-signal">coming back to</span>
         </h2>

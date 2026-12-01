@@ -37,8 +37,8 @@ export interface Project {
   /** Longer description shown when the project is opened. */
   overview: string;
   role: string;
-  /** "My role" and "What I learned" text in the opened project. A blank line starts a new paragraph. */
-  myRole?: string;
+  /** "My role" bullets and "What I learned" text in the opened project. */
+  myRole?: string[];
   learned?: string;
   platform: string;
   highlights: string[];
@@ -119,39 +119,56 @@ export const about = [
   "I'm William, an iOS engineer and recent graduate of the Appple Developer Academy Bali Cohort 2026. I got started on coding by learning different languages in university in Bina Nusantara Univeristy, and ended up using mostly TypeScript and React developing websites, and now I'm all in on SwiftUI, building apps on iOS that's useful and fun.",
 ];
 
-/** The about section's timeline. Drafted from your projects: fix the wording and dates to match your real path. */
+/** The about section's timeline. */
 export const path = [
   {
-    when: "2021 – 2022",
-    title: "Coding  - KodeKiddo",
+    when: "2022 – 2023",
+    title: "Programmer & Coding Instructor - KodeKiddo",
     image: `${BASE}path/tutor.jpg`,
     alt: "William teaching a coding class",
-    text: "My first job in tech was an internship teaching others to code. Explaining the same idea five different ways taught me to really understand it.",
-    points: ["Taught beginners the basics of programming", "Broke big problems into small steps", "Learned patience and clear communication"],
+    text: "Taught mobile, web and game development to everyone from elementary students to teachers.",
+    points: [
+      "Planned each semester's curriculum with a coworker",
+      "Taught basic to advanced programming in Java, JavaScript, SQL and more",
+      "Helped attract new students and keep existing ones",
+      "Trained teachers across Indonesia in computer science and AI (KOMINFO program)",
+    ],
   },
   {
-    when: "Late 2023",
+    when: "2023",
     title: "Graduated From Bina Nusantara University",
     image: `${BASE}path/graduation.jpg`,
     alt: "William at graduation",
-    text: "I finished university and left with a degree and a habit of building things on the side. That is where my taste for simple, clean interfaces started.",
-    points: ["Finished my degree in late 2023", "Built web projects outside of class", "Decided to try building something of my own"],
+    text: "Bachelor of Computer Science, GPA 3.91.",
+    points: [
+      "Studied in Malang, 2019 – 2023",
+      "Regional President, Binus Basketball Malang (2021 – 2022): led the club and ran events with Jakarta and Bandung",
+      "Committee member and coordinator (2020): organized practices, events and community service",
+    ],
   },
   {
     when: "2024 – 2025",
     title: "Renewable Energy (Wood Pellets) - My own business",
     image: `${BASE}path/business.jpg`,
     alt: "Wood pellets at a renewable energy supplier",
-    text: "I ran my own company in renewable energy, mostly wood pellets. It was a crash course in how real businesses work, far from a code editor.",
-    points: ["Sourced from suppliers and found buyers", "Negotiated deals and planned cash flow", "Made decisions with incomplete information"],
+    text: "A friend and I started a renewable energy company focused on wood pellets, as demand grew during the war between Russia and Ukraine.",
+    points: [
+      "Sourced from suppliers and found buyers",
+      "Negotiated deals and planned cash flow",
+      "Learned to spot and make use of supply and demand",
+    ],
   },
   {
     when: "2026",
     title: "iOS Engineer - Apple Developer Academy",
     image: `${BASE}path/academy.jpg`,
     alt: "William at the Apple Developer Academy in Bali",
-    text: "Now I am back to building full time in Bali, learning SwiftUI alongside a team of designers and developers. I bring the business side with me.",
-    points: ["SwiftUI, RealityKit, Core ML and WidgetKit", "Shipped Charmz, ChessUp and fisch", "Working in a team on real product briefs"],
+    text: "Built projects as an iOS engineer while learning SwiftUI, design and project management, alongside real partners from outside the Academy.",
+    points: [
+      "SwiftUI, RealityKit, Core ML, WidgetKit and other Apple frameworks",
+      "Shipped multiple projects to TestFlight and the App Store",
+      "Worked with different teams and stakeholders across many projects",
+    ],
   },
 ];
 
@@ -210,14 +227,16 @@ export const projects: Project[] = [
     title: "Terraloka",
     category: "iOS App · Group Project",
     year: "2026",
-    blurb: "An app that helps farmers and field workers check soil health by analyzing the microorganisms inside a soil sample, turning a process that takes weeks into minutes.",
+    blurb: "A soil health check that takes minutes instead of weeks.",
     overview:
-      "Terraloka helps farmers and field helpers. A field helper mounts the phone on a microscope, follows a guided scan of a soil sample, and the app counts the microbes that indicate soil health. The farmer gets a result and what to do next during the same visit. Data is also logged and kept for each farmer on each of their plots.",
+      "A field helper mounts the phone on a microscope and follows a guided scan of a soil sample. The app counts the microbes that indicate soil health, tells the farmer what to do next in the same visit, and logs the data for each plot.",
     role: "Hardware & development",
-    myRole:
-      "I developed the app software, mostly the front end and the MapKit implementation that plots the farmer's land, and I also helped develop the hardware and IoT used for the microscope.",
+    myRole: [
+      "Worked on the app, mostly the front end and the MapKit farm plots",
+      "Helped develop the microscope's hardware and IoT",
+    ],
     learned:
-      "Connecting two users in one app isn't an easy feat: things need to be synchronized to work together between the two sides. This project was also the first time I tried designing an IoT stage and 3D printing it. We ended up using it to move the sample slide automatically to help with the soil analysis under the microscope.",
+      "Keeping two users in sync in one app isn't easy. I also designed and 3D printed my first IoT stage, which moves the sample slide under the microscope automatically.",
     platform: "iOS",
     highlights: [
       "A guided scan that follows the slide column by column and says which knob to turn.",
@@ -237,14 +256,15 @@ export const projects: Project[] = [
     title: "JinRi",
     category: "iOS & macOS App · Solo Project",
     year: "2026",
-    blurb: "A traditional Chinese tear-off calendar made digital, which you can write on and tear off every day on your phone through widgets.",
+    blurb: "A traditional Chinese tear-off calendar for your iPhone and Mac.",
     overview:
-      "JinRi is a solo project inspired by the calendars I used to see in my grandparents' home as a kid. Wanting to relive that experience, I made an app that brings that calendar to your iPhone and MacBook. You tear off each day and mark events by drawing on the calendar as you would on the real one, and it all shows on the widgets as well.",
+      "Inspired by the calendars in my grandparents' home. You tear off each day and draw on the page to mark events, and it all shows up in widgets.",
     role: "Design & development",
-    myRole:
-      "It's an app that I developed solo with the help of AI.",
+    myRole: [
+      "Developed it solo with the help of AI",
+    ],
     learned:
-      "The biggest thing I learned was how to sync the calendar's progress between iPhone and Mac, both with and without CloudKit. With CloudKit it's easy: with the same Apple account and available iCloud storage, the data and drawings sync automatically.\n\nProblems arise when the user's iCloud storage is full and progress can't sync. To tackle this I added nearby-device sync: once an iPhone and Mac are paired, they exchange data over Bluetooth and the local network and update automatically, so progress and markings stay in sync.",
+      "How to sync with and without CloudKit. When iCloud storage is full, paired devices sync directly over Bluetooth and the local network.",
     platform: "iOS, macOS",
     highlights: [
       "A tear-off page with page-curl and haptic feedback, mirrored in a home-screen widget.",
@@ -266,14 +286,17 @@ export const projects: Project[] = [
     title: "Charmz",
     category: "iOS App · Group Project",
     year: "2026",
-    blurb: "A charm-collecting app: make charms from pictures and collage them into a Charmz keychain that you can trade and hang on your bag with 3D physics.",
+    blurb: "Turn photos into charms, then trade them or hang them on a 3D bag.",
     overview:
-      "We made Charmz for the community challenge project, where we collaborated with and were inspired by Black Hand Gang Bali and how they make art with cyanotype, collaging individual pieces into one work. We want people to connect more with what's around them: with Charmz you take pictures, get the object cropped out, and later combine those objects into a charm that hangs as a keychain on your bag. Each charm can also carry lore or notes for its story.",
+      "A community challenge project inspired by Black Hand Gang Bali and their cyanotype collages. You cut objects out of your photos, combine them into charms with their own stories, and hang them on your bag.",
     role: "Development",
-    myRole:
-      "My role was fully on the tech side. I developed the 3D bag, turned the charms 3D and made them hang on it, and handled the collaging process as well as the haptics and physics on the bag, scraps and pile pages.",
+    myRole: [
+      "Built the 3D bag and the 3D charms that hang on it",
+      "Handled the collage process",
+      "Added the haptics and physics on the bag, scraps and pile pages",
+    ],
     learned:
-      "The biggest lesson was implementing 3D assets in an iOS app, using RealityKit so the bag turns and can be viewed correctly, and turning 2D pictures into 3D charms when placed on the bag. It was also really fun learning to implement physics and haptics. The collaging process was fun and tough too, because pictures would sometimes overload the memory and cause images and objects to disappear.",
+      "How to bring 3D into an iOS app with RealityKit. The collage was a fun challenge too, since large pictures could overload memory and make images disappear.",
     platform: "iOS",
     highlights: [
       "A 3D keychain with physics-driven swinging and haptic feedback.",
@@ -295,14 +318,15 @@ export const projects: Project[] = [
     title: "ChessUp",
     category: "iOS App · Solo Project",
     year: "2026",
-    blurb: "Play against bots on a real chessboard by pointing your iPhone camera at it while you play on your own.",
+    blurb: "Play against chess bots on a real board, using your iPhone camera.",
     overview:
-      "ChessUp is a solo project from the Apple Developer Academy, made to learn how to use and implement machine learning models in an iOS app. You set up a chessboard and play by yourself while ChessUp watches the board through the camera, sees the pieces and the moves you make, and speaks the opponent's move aloud, so you can play against chess engines on a real board.",
+      "An Apple Developer Academy project to learn machine learning on iOS. The app watches your board, reads your moves and speaks the opponent's move aloud.",
     role: "Design & development",
-    myRole:
-      "ChessUp is a solo project, so I designed and developed the app on my own.",
+    myRole: [
+      "Designed and developed it on my own",
+    ],
     learned:
-      "I learned a lot, from app design to implementing machine learning models in an iOS app. The biggest takeaway was learning how to develop and use machine learning, starting with CNNs and YOLO and using open source models to try to detect the chessboard, the pieces and the moves made during a game. The app is still far from finished, and I will keep developing it to dive deeper into AI and ML.",
+      "How to develop and use machine learning, from CNNs and YOLO to open source models that detect the board, pieces and moves. It's still a work in progress.",
     platform: "iOS",
     highlights: [
       "On-device piece detection using Core ML and Vision.",
@@ -324,14 +348,16 @@ export const projects: Project[] = [
     title: "fisch",
     category: "iOS App · Group Project",
     year: "2026",
-    blurb: "A pomodoro timer app made fun by pets that grow as you focus and learn.",
+    blurb: "A pomodoro timer with pets that grow as you focus.",
     overview:
-      "fisch is an Apple Developer Academy group project focused on widgets. It helps productivity with a pomodoro timer, with the option of blocking apps while the timer is running. Its unique selling point is the pets, which gain EXP as you finish sessions and in time grow and evolve into new forms. They also live on your phone in widgets and Live Activities.",
+      "An Apple Developer Academy group project built around widgets. Focus sessions, with optional app blocking, earn EXP that helps your pets grow and evolve, right in your widgets and Live Activities.",
     role: "Design & development",
-    myRole:
-      "I focused mostly on design: I designed the app layout and drew the assets, such as the pets, buttons and icons. I also did part of the tech side, mostly implementing the widgets and Live Activity.",
+    myRole: [
+      "Designed the app layout and drew the pets, buttons and icons",
+      "Worked on the tech side too, mostly the widgets and Live Activity",
+    ],
     learned:
-      "I learned a lot about design from teammates with design backgrounds, from app layouts to making assets and choosing an app's colors. This was also the first time I implemented widgets on iOS.",
+      "Design, from layouts and assets to color, thanks to teammates with design backgrounds. It was also my first time building iOS widgets.",
     platform: "iOS",
     highlights: [
       "A Live Activity timer on the lock screen and Dynamic Island.",
@@ -353,14 +379,16 @@ export const projects: Project[] = [
     title: "TantrumNoYa",
     category: "iOS App · Group Project",
     year: "2026",
-    blurb: "A teaching companion app for teachers of special needs students.",
+    blurb: "A hands-free companion for teachers of special needs students.",
     overview:
-      "TantrumNoYa is an Apple Developer Academy group project that helps teachers calm overwhelmed students with special needs. It gives personalized recommendations and steps for each child, adjusted to their particular needs and wants. Its unique selling point is that it's hands-free: the teacher listens to the recommendations through AirPods and moves to the next step by simply nodding.",
+      "An Apple Developer Academy group project that gives teachers personalized steps to calm an overwhelmed child. They listen through AirPods and nod to hear the next step.",
     role: "Development",
-    myRole:
-      "I implemented the AirPods and hands-free feature that lets the teacher control the app by moving their head, and I also helped build and adjust the recommendation system.",
+    myRole: [
+      "Built the AirPods head-movement controls",
+      "Helped build and tune the recommendation system",
+    ],
     learned:
-      "This project taught me a lot about how the Apple ecosystem works together and opened my eyes to the possibilities: how AirPods can interact with iOS devices, and how those devices can be used without touching them directly. It also taught me how to give proper recommendations using a point system to work out what's best for each child.",
+      "How Apple devices can work together without touching the screen, and how to rank recommendations for each child with a point system.",
     platform: "iOS",
     highlights: [
       "Step-by-step guidance built for stressful moments.",

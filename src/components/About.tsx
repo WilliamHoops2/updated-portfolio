@@ -1,6 +1,5 @@
 import { about, statement } from "../data/content";
 import { useMedia } from "../hooks/useMedia";
-import { Eyebrow } from "./Eyebrow";
 import { OrbitalType } from "./fx/OrbitalType";
 import { TileReveal } from "./fx/TileReveal";
 import HoloCard from "./rb/HoloCard";
@@ -21,7 +20,6 @@ export function About() {
         <div className="flex h-full items-center bg-ink px-6 md:pr-12 md:pl-12 dock:pl-28">
           <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <Eyebrow>01 / About</Eyebrow>
               <h2 className="font-display text-[clamp(2.6rem,6.4vw,6.4rem)] leading-[0.95] font-extrabold tracking-tight text-cream">
                 {statement.before} <span className="text-signal">{statement.highlight}</span>
               </h2>

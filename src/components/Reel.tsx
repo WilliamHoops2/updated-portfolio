@@ -1,5 +1,5 @@
 import { projects } from "../data/content";
-import { Eyebrow } from "./Eyebrow";
+import { kindOf } from "../data/order";
 import { ReelGallery } from "./fx/ReelGallery";
 import { ScreenArt } from "./ScreenArt";
 
@@ -10,7 +10,6 @@ export function Reel({ onOpen }: { onOpen: (id: string) => void }) {
   return (
     <section id="reel" className="overflow-hidden py-14 md:py-16">
       <div className="mx-auto mb-10 max-w-7xl px-6 md:pr-12 md:pl-12 dock:pl-28">
-        <Eyebrow>04 / Reel</Eyebrow>
         <h2 className="font-display text-[clamp(2.4rem,6vw,5.5rem)] leading-[0.95] font-extrabold tracking-tight text-cream">
           A few frames. <span className="text-signal">Drag to spin.</span>
         </h2>
@@ -20,11 +19,13 @@ export function Reel({ onOpen }: { onOpen: (id: string) => void }) {
           key: `${p.id}-${i}`,
           label: p.title,
           onOpen: () => onOpen(p.id),
+          wide: kindOf(p) === "game",
           node: (
-            <div className="flex h-full flex-col">
-              <div className="min-h-0 flex-1 overflow-hidden rounded-xl">
+            // Game cards take their height from the picture: Safari collapses it to 0 with h-full or flex shrinking.
+            <div className={`flex flex-col ${kindOf(p) === "game" ? "" : "h-full"}`}>
+              <div className={`overflow-hidden rounded-xl ${kindOf(p) === "game" ? "shrink-0" : "min-h-0 flex-1"}`}>
                 {g.src ? (
-                  <img src={g.src} alt={g.caption} className="h-full w-full object-cover object-top" draggable={false} />
+                  <img src={g.src} alt={g.caption} className={kindOf(p) === "game" ? "h-auto w-full" : "h-full w-full object-cover object-top"} draggable={false} />
                 ) : (
                   <ScreenArt variant={g.variant} c1={p.colors[0]} c2={p.colors[1]} title={p.title} />
                 )}

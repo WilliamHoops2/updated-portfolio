@@ -3,13 +3,14 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface ReelProps {
-  items: { key: string; node: ReactNode; label: string; onOpen: () => void }[];
+  /** `wide` frames are landscape: broader, only as tall as their content, centred on the strip. */
+  items: { key: string; node: ReactNode; label: string; onOpen: () => void; wide?: boolean }[];
   className?: string;
 }
 
 const FRAME_W = 240;
+const WIDE_W = "min(520px, 85vw)";
 const GAP = 28;
-const STRIDE = FRAME_W + GAP;
 
 /**
  * A film reel curved around an invisible drum. It drifts on its own, drags with the pointer,
@@ -25,15 +26,20 @@ export function ReelGallery({ items, className }: ReelProps) {
     if (!el) return;
     const s = state.current;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const total = items.length * STRIDE;
     let raf = 0;
 
     const render = () => {
       const w = el.clientWidth;
+      // Widths differ per frame, so each one starts where the ones before it end.
+      const widths = frames.current.slice(0, items.length).map((f) => f?.offsetWidth ?? 0);
+      const total = widths.reduce((sum, width) => sum + width + GAP, 0);
+      const lead = Math.max(...widths) + GAP; // how far left a frame travels before wrapping
+      let start = 0;
       frames.current.forEach((f, i) => {
         if (!f) return;
-        const x = ((((i * STRIDE + s.x) % total) + total) % total) - STRIDE;
-        const off = (x + FRAME_W / 2 - w / 2) / (w / 2); // -1 … 1 across the viewport
+        const x = ((((start + s.x) % total) + total) % total) - lead;
+        start += widths[i] + GAP;
+        const off = (x + widths[i] / 2 - w / 2) / (w / 2); // -1 … 1 across the viewport
         f.style.transform = `translate3d(${x}px,0,${-Math.abs(off) * 160}px) rotateY(${off * -28}deg)`;
         f.style.opacity = String(Math.max(0.25, 1 - Math.abs(off) * 0.55));
       });
@@ -101,8 +107,11 @@ export function ReelGallery({ items, className }: ReelProps) {
           type="button"
           aria-label={`Open ${item.label}`}
           onClick={() => state.current.moved < 6 && item.onOpen()}
-          style={{ width: FRAME_W }}
-          className="absolute top-0 left-0 h-full rounded-2xl border border-cream/15 bg-ink-2 p-3 text-left will-change-transform"
+          style={{ width: item.wide ? WIDE_W : FRAME_W }}
+          className={cn(
+            "absolute left-0 rounded-2xl border border-cream/15 bg-ink-2 p-3 text-left will-change-transform",
+            item.wide ? "inset-y-0 my-auto h-fit" : "top-0 h-full",
+          )}
         >
           {item.node}
         </button>
