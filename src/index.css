@@ -6,12 +6,12 @@
    ─────────────────────────────────────────────────────────── */
 :root {
   /* The whole site uses three colours. Everything else is one of them at some opacity. */
-  --p-ink: #1b2520;
-  --p-cream: #dcc9a9;
-  --p-orchid: #4e6851;
-  --p-ink-rgb: 27, 37, 32;
-  --p-cream-rgb: 220, 201, 169;
-  --p-orchid-rgb: 78, 104, 81;
+  --p-ink: #181513;
+  --p-cream: #e6dccb;
+  --p-orchid: #8a4a32;
+  --p-ink-rgb: 24, 21, 19;
+  --p-cream-rgb: 230, 220, 203;
+  --p-orchid-rgb: 138, 74, 50;
 
   --bg: var(--p-cream);
   --surface: color-mix(in srgb, var(--p-ink) 5%, var(--p-cream));
@@ -20,11 +20,11 @@
   --line: rgba(var(--p-ink-rgb), 0.16);
   --accent: var(--p-orchid);
   /* Accent as text on cream: the pine green needs to be darker to read there. */
-  --accent-text: #3f5a47;
-  --accent-fg: #f1e6cf;
+  --accent-text: #9a4a2c;
+  --accent-fg: #f7f1e7;
   --band: var(--surface);
 
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --pad: clamp(20px, 4vw, 56px);

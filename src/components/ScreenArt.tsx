@@ -5,7 +5,7 @@ import { CREAM, INK } from "../lib/palette";
 
 const DARK = INK;
 const LIGHT = CREAM;
-const FONT = "Inter, system-ui, sans-serif";
+const FONT = "system-ui, -apple-system, sans-serif";
 
 interface ArtProps {
   variant: ArtVariant;

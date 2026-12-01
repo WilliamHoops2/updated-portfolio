@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 export type Silhouette = (ctx: CanvasRenderingContext2D, w: number, h: number) => void;
 
 const GAP = 5;
-const CREAM = "rgba(233,220,192,0.92)";
-const SIGNAL = "rgba(185,242,124,0.55)";
+const CREAM = "rgba(239,231,218,0.92)";
+const SIGNAL = "rgba(255,106,61,0.55)";
 
 interface Run {
   y: number;

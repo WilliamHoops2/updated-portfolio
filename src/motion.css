@@ -98,8 +98,8 @@
 
 /* ── Colour flood between sections ───────────────────────── */
 /* The tokens are registered so they animate when the theme is switched. */
-@property --bg { syntax: "<color>"; inherits: true; initial-value: #dcc9a9; }
-@property --fg { syntax: "<color>"; inherits: true; initial-value: #1b2520; }
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #e6dccb; }
+@property --fg { syntax: "<color>"; inherits: true; initial-value: #181513; }
 @property --surface { syntax: "<color>"; inherits: true; initial-value: #e8e3d6; }
 @property --muted { syntax: "<color>"; inherits: true; initial-value: #6b6760; }
 @property --line { syntax: "<color>"; inherits: true; initial-value: #14121a; }

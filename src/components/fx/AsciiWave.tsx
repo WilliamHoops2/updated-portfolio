@@ -26,7 +26,7 @@ export function AsciiWave({ className }: { className?: string }) {
       }
       ctx.font = `${CH - 2}px "JetBrains Mono", monospace`;
       for (let level = 1; level < RAMP.length; level++) {
-        ctx.fillStyle = `rgba(185,242,124,${0.05 + (level / RAMP.length) * 0.5})`;
+        ctx.fillStyle = `rgba(255,106,61,${0.05 + (level / RAMP.length) * 0.5})`;
         const ch = RAMP[level];
         const list = buckets[level];
         for (let i = 0; i < list.length; i += 2) ctx.fillText(ch, list[i], list[i + 1]);

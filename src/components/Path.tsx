@@ -26,7 +26,7 @@ export function Path() {
     <section id="path" className="relative px-6 py-14 md:pr-12 dock:pl-28 md:pl-12 md:py-16">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
         <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-          <h2 className="font-display text-[clamp(2.4rem,6vw,5.5rem)] leading-[0.95] font-extrabold tracking-tight text-cream">
+          <h2 className="font-display text-[clamp(2.4rem,6vw,5.5rem)] leading-[0.95] font-bold tracking-tight text-cream">
             From the classroom to <span className="text-signal">SwiftUI</span>
           </h2>
         </div>
@@ -43,7 +43,7 @@ export function Path() {
                 <span className="absolute top-1 left-0 size-4 rounded-full bg-signal ring-4 ring-ink" />
                 <div className="relative overflow-hidden rounded-[20px] border border-cream/10 bg-ink-2/80 backdrop-blur-sm">
                   {/* The drawing shows until a photo exists in public/path/, which then covers it */}
-                  <div className="relative aspect-video bg-[radial-gradient(ellipse_at_50%_100%,rgba(78,104,81,0.45),transparent_70%)]">
+                  <div className="relative aspect-video bg-[radial-gradient(ellipse_at_50%_100%,rgba(138,74,50,0.45),transparent_70%)]">
                     <svg viewBox="0 0 320 180" role="img" aria-label={step.alt} className="absolute inset-0 size-full">
                       {pathArt[i]}
                     </svg>
@@ -56,7 +56,7 @@ export function Path() {
                     />
                   </div>
                   <div className="relative p-6">
-                    <span aria-hidden className="pointer-events-none absolute -top-2 right-3 font-display text-7xl font-extrabold text-cream/[0.05]">
+                    <span aria-hidden className="pointer-events-none absolute -top-2 right-3 font-display text-7xl font-bold text-cream/[0.05]">
                       {step.when.slice(-4)}
                     </span>
                     <p className="font-mono text-xs tracking-widest text-signal uppercase">{step.when}</p>

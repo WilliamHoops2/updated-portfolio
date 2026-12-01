@@ -5,7 +5,7 @@
    ─────────────────────────────────────────────────────────── */
 
 :root {
-  --font-display: "Bricolage Grotesque", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 h1,
@@ -283,7 +283,7 @@ h2,
   --surface: color-mix(in srgb, var(--p-cream) 7%, var(--p-ink));
   --muted: color-mix(in srgb, var(--p-cream) 62%, var(--p-ink));
   --line: rgba(var(--p-cream-rgb), 0.18);
-  --accent-text: #7fa88a; /* pine lifted to read on ink */
+  --accent-text: #e0956f; /* pine lifted to read on ink */
   color-scheme: dark;
 }
 
