@@ -73,7 +73,7 @@ export function CaseView({ project, onClose, onGo }: CaseViewProps) {
         {project.tags.map((t) => (
           <span
             key={t}
-            className="rounded-full border border-cream/20 px-2.5 py-0.5 font-mono text-[11px] tracking-wider text-cream/80 uppercase"
+            className="rounded-full border border-cream/20 px-2.5 py-0.5 font-mono text-xs tracking-wider text-cream/80 uppercase"
           >
             {t}
           </span>
@@ -164,7 +164,7 @@ export function CaseView({ project, onClose, onGo }: CaseViewProps) {
                     key={label}
                     className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-3 first:pt-0 last:pb-0"
                   >
-                    <dt className="font-mono text-[11px] tracking-widest text-cream/50 uppercase">
+                    <dt className="font-mono text-xs tracking-widest text-cream/50 uppercase">
                       {label}
                     </dt>
                     <dd className="text-sm text-cream md:text-base">{value}</dd>
@@ -237,7 +237,7 @@ export function CaseView({ project, onClose, onGo }: CaseViewProps) {
                     aspect={ASPECT[kind]}
                     className={`border border-cream/15 shadow-2xl shadow-black/40 ${kind === "app" ? "rounded-[22px]!" : "rounded-2xl!"}`}
                   />
-                  <figcaption className="mt-3 flex gap-2 font-mono text-[11px] tracking-wider uppercase">
+                  <figcaption className="mt-3 flex gap-2 font-mono text-xs tracking-wider uppercase">
                     <span className="text-signal">{two(i + 1)}</span>
                     <span className="text-cream/70">{item.caption}</span>
                   </figcaption>

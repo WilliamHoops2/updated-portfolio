@@ -131,6 +131,7 @@ const PLAYERS: Player[] = [
     id: "manga",
     tag: "MANGA",
     title: "Manga",
+    
     kind: "Quiz",
     line: "It takes me to another world and sometimes it makes me more creative.",
     icon: BookOpen01Icon,
@@ -214,7 +215,7 @@ export function Interests() {
 
         {/* The cabinet: a HUD, the roster, then the stage. */}
         <div className="relative mt-10 overflow-hidden rounded-[22px] bg-ink-2 text-cream ring-1 ring-cream/10">
-          <div className="flex items-center justify-between gap-4 border-b border-cream/10 px-5 py-3 font-pixel text-[11px] tracking-wider uppercase md:px-6">
+          <div className="flex items-center justify-between gap-4 border-b border-cream/10 px-5 py-3 font-pixel text-xs tracking-wider uppercase md:px-6">
             <span className="text-cream/70">{playing ? `Now playing · ${p.title}` : "Player select"}</span>
             <span className="text-signal motion-safe:animate-blink">Free play</span>
           </div>
@@ -249,8 +250,8 @@ export function Interests() {
                   )}
                   <HugeiconsIcon icon={q.icon} size={26} aria-hidden="true" className="shrink-0" />
                   <span className="flex flex-col items-center md:items-start">
-                    <span className="hidden font-mono text-[10px] opacity-60 md:block">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="font-pixel text-[10px] sm:text-xs md:text-sm">{q.tag}</span>
+                    <span className="hidden font-mono text-xs opacity-60 md:block">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-pixel text-xs md:text-sm">{q.tag}</span>
                   </span>
                 </button>
               );
@@ -261,10 +262,10 @@ export function Interests() {
             {playing ? (
               <div className="p-3 md:p-5">
                 <div className="mb-3 flex items-center justify-between gap-3">
-                  <button ref={backRef} type="button" onClick={exit} className="px-3 py-2 font-pixel text-[11px] uppercase ring-1 ring-cream/25 transition hover:bg-cream hover:text-ink">
+                  <button ref={backRef} type="button" onClick={exit} className="px-3 py-2 font-pixel text-xs uppercase ring-1 ring-cream/25 transition hover:bg-cream hover:text-ink">
                     ◀ Back
                   </button>
-                  <span className="font-mono text-[11px] tracking-wider text-cream/50 uppercase">{p.kind} · Esc to exit</span>
+                  <span className="font-mono text-xs tracking-wider text-cream/50 uppercase">{p.kind} · Esc to exit</span>
                 </div>
                 <div key={p.id} className="toybox mx-auto w-full max-w-xl motion-safe:animate-crt">
                   {p.toy}

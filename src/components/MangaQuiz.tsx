@@ -143,7 +143,7 @@ export function MangaQuiz() {
   if (!q) {
     return (
       <div ref={root} className="grid justify-items-center gap-4 py-10 text-center">
-        <p className="font-mono text-[11px] tracking-wider text-cream/60 uppercase">Final score</p>
+        <p className="font-mono text-xs tracking-wider text-cream/60 uppercase">Final score</p>
         <p className="font-pixel text-6xl text-signal [text-shadow:4px_4px_0_#4e6851]">
           {score}/{ROUNDS.length}
         </p>
@@ -157,7 +157,7 @@ export function MangaQuiz() {
 
   return (
     <div ref={root} className="grid gap-4">
-      <div className="flex items-center justify-between gap-3 font-mono text-[11px] tracking-wider text-cream/60 uppercase">
+      <div className="flex items-center justify-between gap-3 font-mono text-xs tracking-wider text-cream/60 uppercase">
         <span>
           Round {round + 1}/{ROUNDS.length} · Which manga is this from?
         </span>
@@ -173,7 +173,7 @@ export function MangaQuiz() {
         {q.art}
         {answered ? (
           <div className="absolute bottom-0 left-0 border-t-[3px] border-r-[3px] border-ink bg-[#e9dcc0] px-3 py-2 text-ink motion-safe:animate-pop">
-            <p className="font-mono text-[10px] tracking-wider text-pine uppercase">{q.reveal}</p>
+            <p className="font-mono text-xs tracking-wider text-pine uppercase">{q.reveal}</p>
             <p className="font-pixel text-base md:text-lg">{q.answer}</p>
           </div>
         ) : (

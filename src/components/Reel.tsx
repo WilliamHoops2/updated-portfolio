@@ -30,7 +30,7 @@ export function Reel({ onOpen }: { onOpen: (id: string) => void }) {
                   <ScreenArt variant={g.variant} c1={p.colors[0]} c2={p.colors[1]} title={p.title} />
                 )}
               </div>
-              <p className="mt-3 flex items-baseline justify-between gap-2 font-mono text-[11px] tracking-wider text-cream/70 uppercase">
+              <p className="mt-3 flex items-baseline justify-between gap-2 font-mono text-xs tracking-wider text-cream/70 uppercase">
                 <span className="truncate">{p.title}</span>
                 <span className="shrink-0 text-signal">{String(i + 1).padStart(2, "0")}</span>
               </p>

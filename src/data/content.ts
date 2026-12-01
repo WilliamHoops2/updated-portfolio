@@ -116,7 +116,7 @@ export const statement = {
 
 /** Short paragraphs under the statement. Rewrite these in your own voice. */
 export const about = [
-  "I'm William, an iOS engineer and recent graduate of the Appple Developer Academy Bali Cohort 2026. I got started on coding by learning different languages in university in Bina Nusantara Univeristy, and ended up using mostly TypeScript and React developing websites, and now I'm all in on SwiftUI, building apps on iOS that's useful and fun.",
+  "I'm William, an iOS engineer and recent graduate of the Apple Developer Academy Bali Cohort 2026. I got started on coding by learning different languages in university in Bina Nusantara University, and ended up using mostly TypeScript and React developing websites, and now I'm all in on SwiftUI, building apps on iOS that are useful and fun.",
 ];
 
 /** The about section's timeline. */

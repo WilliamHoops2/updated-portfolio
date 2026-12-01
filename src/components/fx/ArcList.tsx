@@ -44,7 +44,7 @@ export function ArcList({ items, pos, onPick }: ArcListProps) {
               <span className="truncate font-display text-[clamp(1.6rem,3.6vw,3.4rem)] leading-none font-bold tracking-tight">
                 {item.label}
               </span>
-              <span className="hidden font-mono text-[10px] tracking-widest uppercase opacity-60 xl:inline">{item.meta}</span>
+              <span className="hidden font-mono text-xs tracking-widest uppercase opacity-60 xl:inline">{item.meta}</span>
             </button>
           </li>
         );

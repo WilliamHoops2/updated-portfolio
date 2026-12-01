@@ -38,7 +38,7 @@ export function Path() {
               <li
                 key={step.title}
                 aria-current={i === now ? "step" : undefined}
-                className="relative pl-10 opacity-40 transition duration-500 aria-[current]:opacity-100"
+                className="relative pl-10 opacity-60 transition duration-500 aria-[current]:opacity-100"
               >
                 <span className="absolute top-1 left-0 size-4 rounded-full bg-signal ring-4 ring-ink" />
                 <div className="relative overflow-hidden rounded-[20px] border border-cream/10 bg-ink-2/80 backdrop-blur-sm">

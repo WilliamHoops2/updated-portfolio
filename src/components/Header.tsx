@@ -99,7 +99,7 @@ export function Header({ inert }: { inert?: boolean }) {
       <span
         aria-hidden
         style={{ left: tip.x, top: tip.y, translate: wide ? "0 -50%" : "-50% -100%" }}
-        className={`absolute rounded-full bg-cream/10 px-3.5 py-1.5 font-mono text-[11px] tracking-wider whitespace-nowrap text-cream uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_-8px_rgba(0,0,0,0.6)] ring-1 ring-cream/15 backdrop-blur-2xl backdrop-saturate-[1.8] transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${wide ? "origin-left" : "origin-bottom"} ${tip.show ? "scale-100 opacity-100" : "scale-75 opacity-0"}`}
+        className={`absolute rounded-full bg-cream/10 px-3.5 py-1.5 font-mono text-xs tracking-wider whitespace-nowrap text-cream uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_-8px_rgba(0,0,0,0.6)] ring-1 ring-cream/15 backdrop-blur-2xl backdrop-saturate-[1.8] transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${wide ? "origin-left" : "origin-bottom"} ${tip.show ? "scale-100 opacity-100" : "scale-75 opacity-0"}`}
       >
         {tip.label}
       </span>

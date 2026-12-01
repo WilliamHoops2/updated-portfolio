@@ -15,19 +15,20 @@ export function Hero() {
   const wide = useMedia("(min-width: 768px)"); // badge beside the text instead of below it
   const large = useMedia("(min-width: 1024px)");
   return (
-    <section id="top" className="relative flex min-h-svh flex-col justify-end gap-8 overflow-hidden px-6 pt-28 pb-12 md:px-12 dock:pl-28 lg:grid lg:grid-cols-[1fr_minmax(16rem,24rem)_1fr] lg:items-center lg:gap-10 lg:pb-16">
+    <section id="top" className="relative flex min-h-svh flex-col justify-end gap-8 overflow-hidden px-6 pt-[58svh] pb-12 md:px-12 lg:pt-28 dock:pl-28 lg:grid lg:grid-cols-[1fr_minmax(16rem,24rem)_1fr] lg:items-center lg:gap-10 lg:pb-16">
       <AsciiWave className="[mask-image:linear-gradient(to_bottom,#000_55%,transparent)] opacity-60" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(15,22,18,0.75),transparent_65%)]" />
 
       {/* Name: one line across the full width, in front of the lanyard */}
       <h1
-        className="pointer-events-none absolute inset-x-0 z-20 top-[16%] -translate-y-1/2 text-center font-display text-[10vw] leading-none font-extrabold tracking-tight whitespace-nowrap text-cream lg:top-[15%]"
+        className="pointer-events-none absolute inset-x-0 z-20 top-[12svh] -translate-y-1/2 text-center font-display text-[8.5vw] md:text-[9.5vw] leading-none font-extrabold tracking-tight whitespace-nowrap text-cream lg:top-[15%]"
         aria-label={profile.display}
       >
         {profile.display}
       </h1>
 
-      <div className="absolute inset-0 z-10">
+      {/* Below lg the badge hangs in the top 58svh, clear of the text the section's top padding pushes under it. */}
+      <div className="absolute inset-x-0 top-0 z-10 h-[58svh] lg:bottom-0 lg:h-auto">
         {badge && (
           <Suspense fallback={null}>
             <Lanyard frontImage={badge.front} backImage={badge.back} finish="holographic" anchor="center" size={large ? 0.5 : wide ? 0.4 : 0.65} strapColor="#4e6851" metal="silver" />
