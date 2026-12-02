@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { path } from "../data/content";
 import { useSectionProgress } from "../hooks/useSectionProgress";
-import { pathArt } from "./pathArt";
 
 /** A vertical timeline: the heading stays pinned while the chapters scroll past, and the line fills as you go. */
 export function Path() {
@@ -42,19 +41,6 @@ export function Path() {
               >
                 <span className="absolute top-1 left-0 size-4 rounded-full bg-signal ring-4 ring-ink" />
                 <div className="relative overflow-hidden rounded-[20px] border border-cream/10 bg-ink-2/80 backdrop-blur-sm">
-                  {/* The drawing shows until a photo exists in public/path/, which then covers it */}
-                  <div className="relative aspect-video bg-[radial-gradient(ellipse_at_50%_100%,rgba(138,74,50,0.45),transparent_70%)]">
-                    <svg viewBox="0 0 320 180" role="img" aria-label={step.alt} className="absolute inset-0 size-full">
-                      {pathArt[i]}
-                    </svg>
-                    <img
-                      src={step.image}
-                      alt={step.alt}
-                      loading="lazy"
-                      onError={(e) => (e.currentTarget.hidden = true)}
-                      className="absolute inset-0 size-full object-cover"
-                    />
-                  </div>
                   <div className="relative p-6">
                     <span aria-hidden className="pointer-events-none absolute -top-2 right-3 font-display text-7xl font-bold text-cream/[0.05]">
                       {step.when.slice(-4)}
