@@ -246,6 +246,9 @@ export const projects: Project[] = [
     gallery: [
       { variant: "scan", caption: "Plots map", src: `${BASE}projects/terraloka/scan.jpg` },
       { variant: "chart", caption: "Recommendations", src: `${BASE}projects/terraloka/result.jpg` },
+      { variant: "scan", caption: "Live scan", src: `${BASE}projects/terraloka/live-1.jpg` },
+      { variant: "scan", caption: "Counting organisms", src: `${BASE}projects/terraloka/live-2.jpg` },
+      { variant: "chart", caption: "Soil score", src: `${BASE}projects/terraloka/summary.jpg` },
     ],
     tags: ["SwiftUI", "Vision", "AVFoundation", "Core ML", "Foundation Models", "MapKit"],
     colors: [INK, ORCHID],
